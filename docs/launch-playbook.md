@@ -30,8 +30,12 @@ Execute e marque todos os itens abaixo **pelo menos 24 horas antes** da primeira
   3. Confirme que links compartilhados do repositório passam a exibir o card customizado do VioDigital.
 - [ ] **Validação dos cards OpenGraph do site (`https://vioweb.vercel.app`):**
   * Teste a URL canônica no [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/), no depurador do X/Twitter e em uma conversa de teste do WhatsApp/Telegram para confirmar o banner OpenGraph `1200×630`.
-- [ ] **Publicação no PyPI (Opcional):**
-  * Os pacotes em `dist-pypi/` já estão preparados sem colidir com o site estático de `dist/`. Você pode publicar via **Trusted Publisher** no PyPI (`.github/workflows/publish-pypi.yml` — recomenda-se configurar o publisher em `pypi.org/manage/account/publishing/` para o repositório `Kauerc10/VioDigital` e workflow `publish-pypi.yml`, sem *environment name*, e disparar via `workflow_dispatch`) ou manualmente com token local:
+- [ ] **Publicação no PyPI (pré-requisito do lançamento):**
+  * **Dependência bloqueante:** o README anuncia `pip install "viodigital[vision]"`, mas o projeto `viodigital` ainda retorna HTTP 404 no PyPI (verificado na auditoria do PR #46). **Não divulgue o projeto antes de publicar**, ou o primeiro comando que o leitor testar falhará.
+  * O workflow `.github/workflows/publish-pypi.yml` **não publica sozinho**: roda apenas ao publicar uma *release* ou por execução manual (`workflow_dispatch`). Depende de duas ações suas:
+    1. **Configurar o Trusted Publisher** em `pypi.org/manage/account/publishing/` (*Add a new pending publisher*): projeto `viodigital`, owner `Kauerc10`, repositório `VioDigital`, workflow `publish-pypi.yml`, **sem** *environment name*. Se o nome já estiver ocupado, o PyPI avisa nesta etapa.
+    2. **Acionar o workflow**: *Actions → Publish to PyPI → Run workflow* (ou publicar uma release).
+  * Alternativa manual, com token local:
     ```bash
     python -m pip install --upgrade build twine
     python -m build --outdir dist-pypi

@@ -20,9 +20,9 @@
 
 ## Demonstração Visual
 
-![Demonstração do fluxo de validação criptográfica offline no VioDigital](docs/assets/demo-validation.gif)
+![Demonstração do fluxo de validação criptográfica offline no VioDigital](https://raw.githubusercontent.com/Kauerc10/VioDigital/main/docs/assets/demo-validation.gif)
 
-![Tela de resultado da conferência notarial no VioDigital com selo autêntico e campos prontos para cópia](docs/assets/screenshot-result.png)
+![Tela de resultado da conferência notarial no VioDigital com selo autêntico e campos prontos para cópia](https://raw.githubusercontent.com/Kauerc10/VioDigital/main/docs/assets/screenshot-result.png)
 
 > *Nota LGPD: Todas as capturas e animações utilizam exclusivamente **documentos sintéticos/fictícios** gerados pela suíte de testes (`JOAO DA SILVA`, placa `ABC1D23`, RENAVAM `01122334455`), sem exposição de dados de cidadãos reais.*
 
@@ -68,6 +68,15 @@ Acesse [**https://vioweb.vercel.app**](https://vioweb.vercel.app) diretamente em
 ### Opção 2 — Python (`pip` / Servidor Local / CLI / Biblioteca)
 
 Pré-requisito: **Python 3.12+**.
+
+**Só a CLI / biblioteca (direto do PyPI, sem clonar):**
+
+```bash
+pip install "viodigital[vision]"   # [vision] habilita leitura de PDF e imagens
+viodigital documento.pdf
+```
+
+**Servidor web local (a partir do código-fonte):**
 
 ```bash
 # 1. Clone o repositório
