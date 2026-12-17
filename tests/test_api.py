@@ -322,7 +322,7 @@ def test_api_dedicated_pages_and_seo_routes():
 
     docs_page = client.get("/documentos")
     assert docs_page.status_code == 200
-    assert "Todos os 161 Documentos Oficiais Suportados" in docs_page.text
+    assert "Catálogo de Documentos Suportados pelo VioDigital" in docs_page.text
 
     apoiar_page = client.get("/apoiar")
     assert apoiar_page.status_code == 200

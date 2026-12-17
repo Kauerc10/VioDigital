@@ -206,11 +206,10 @@ def render_seo_page(index_html: str, slug: str) -> str:
     # A lista genérica de keywords da home não descreve a página (e buscadores a ignoram).
     html = _replace_once(html, r'\s*<meta name="keywords" content=".*?">', "", what="meta keywords")
 
-    # Um único <h1> por página, com a palavra-chave (a marca vira um elemento neutro).
-    html = _replace_once(html, r"<h1>VIODIGITAL</h1>", '<div class="brand-name">VIODIGITAL</div>', what="h1 da marca")
+    # O index.html já tem um único <h1> (o hero); aqui ele ganha a palavra-chave da página.
     html = _replace_once(
         html,
-        r'<h2 id="hero-title">.*?</h2>',
+        r'<h1 id="hero-title">.*?</h1>',
         f'<h1 id="hero-title">{_esc(meta["hero_title"])}</h1>',
         what="título do hero",
     )

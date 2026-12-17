@@ -191,7 +191,7 @@ def test_invalid_site_url_is_rejected(monkeypatch: pytest.MonkeyPatch, bad: str)
 
 
 def test_render_fails_loudly_when_index_html_loses_an_expected_block():
-    broken = INDEX_HTML.replace('<h2 id="hero-title">', '<h2 id="outro">', 1)
+    broken = INDEX_HTML.replace('<h1 id="hero-title">', '<h1 id="outro">', 1)
     with pytest.raises(ValueError, match="título do hero"):
         render_seo_page(broken, "crlv")
 
@@ -201,3 +201,11 @@ def test_landing_pages_do_not_inherit_generic_keywords_and_share_og_image_metada
     assert 'name="keywords"' not in page
     assert 'property="og:image:width" content="1200"' in page
     assert 'property="og:image:alt"' in page
+
+
+def test_home_has_a_single_keyword_h1_and_neutral_brand_element():
+    assert INDEX_HTML.count("<h1") == 1
+    assert '<div class="brand-name">VIODIGITAL</div>' in INDEX_HTML
+    hero = re.search(r'<h1 id="hero-title">(.*?)</h1>', INDEX_HTML, re.DOTALL)
+    assert hero and "Gratuito" in hero.group(1) and "QR Code" in hero.group(1)
+    assert "Oficiais" not in hero.group(1)
