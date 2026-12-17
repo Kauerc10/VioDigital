@@ -2130,3 +2130,8 @@ a.nav-link-btn {
   color: var(--text-muted);
   font-size: 0.8rem;
 }
+
+.seo-landing-link {
+  color: var(--primary);
+  font-weight: 600;
+}

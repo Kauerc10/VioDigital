@@ -181,3 +181,23 @@ def test_landing_copy_never_claims_to_be_official_or_uses_real_data():
         assert "Validador Oficial" not in page
         # a cópia explica que o projeto é independente (reforça o aviso de não afiliação)
         assert "projeto independente" in page
+
+
+@pytest.mark.parametrize("bad", ["exemplo.com", "ftp://exemplo.com", "https://exemplo.com/caminho extra", "https://"])
+def test_invalid_site_url_is_rejected(monkeypatch: pytest.MonkeyPatch, bad: str):
+    monkeypatch.setenv("VIODIGITAL_SITE_URL", bad)
+    with pytest.raises(ValueError, match="VIODIGITAL_SITE_URL"):
+        seo.get_site_url()
+
+
+def test_render_fails_loudly_when_index_html_loses_an_expected_block():
+    broken = INDEX_HTML.replace('<h2 id="hero-title">', '<h2 id="outro">', 1)
+    with pytest.raises(ValueError, match="título do hero"):
+        render_seo_page(broken, "crlv")
+
+
+def test_landing_pages_do_not_inherit_generic_keywords_and_share_og_image_metadata():
+    page = render_seo_page(INDEX_HTML, "craf")
+    assert 'name="keywords"' not in page
+    assert 'property="og:image:width" content="1200"' in page
+    assert 'property="og:image:alt"' in page

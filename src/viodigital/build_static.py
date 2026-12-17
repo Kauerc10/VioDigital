@@ -469,8 +469,8 @@ def build(output_dir: Path | str = "dist") -> Path:
         (priv_dir / "index.html").write_text(priv_html, encoding="utf-8")
 
     # 4. Landing pages SEO (/validar-{slug})
-    for slug, meta in SEO_DOC_PAGES.items():
-        seo_html = render_seo_page(index_html, slug, meta)
+    for slug in SEO_DOC_PAGES:
+        seo_html = render_seo_page(index_html, slug)
         (out / f"validar-{slug}.html").write_text(seo_html, encoding="utf-8")
         slug_dir = out / f"validar-{slug}"
         slug_dir.mkdir(exist_ok=True)
