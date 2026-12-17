@@ -32,6 +32,12 @@ jobs:
       - name: Verify distributions with twine check
         run: twine check dist-pypi/*
 
+      - name: Smoke test the built wheel in a clean venv
+        run: |
+          python -m venv /tmp/smoke
+          /tmp/smoke/bin/pip install dist-pypi/*.whl
+          /tmp/smoke/bin/viodigital --help
+
       - name: Publish package distributions to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
         with:

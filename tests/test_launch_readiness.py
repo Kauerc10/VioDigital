@@ -209,3 +209,38 @@ def test_release_container_workflow_metadata_expressions_valid() -> None:
     assert "{{is_tag}}" not in workflow_text
     assert "enable=${{ startsWith(github.ref, 'refs/tags/') }}" in workflow_text
 
+
+
+def test_sample_test_document_decodes_but_is_not_authentic():
+    """O documento de teste público deve ser lido, mas nunca marcado como autêntico."""
+    from pathlib import Path
+
+    from viodigital.core import DigitalDocumentChecker
+
+    sample = Path(__file__).resolve().parents[1] / "src" / "viodigital" / "web" / "static" / "exemplo-crlv-teste.png"
+    assert sample.exists()
+
+    result = DigitalDocumentChecker().parse_file(sample.read_bytes())
+
+    assert result.is_parsed
+    assert result.document_type == "crlv"
+    assert result.data.placa == "ABC1D23"
+    assert result.is_authentic is False
+
+
+def test_documentos_page_links_sample_but_home_does_not():
+    """O documento de teste fica na página /documentos, não na tela principal."""
+    from pathlib import Path
+
+    web = Path(__file__).resolve().parents[1] / "src" / "viodigital" / "web"
+    assert "exemplo-crlv-teste.png" in (web / "documentos.html").read_text(encoding="utf-8")
+    assert "exemplo-crlv-teste.png" not in (web / "index.html").read_text(encoding="utf-8")
+
+
+def test_site_does_not_claim_to_be_official():
+    """Evita contradição com o aviso de não afiliação ao Serpro/SENATRAN."""
+    from pathlib import Path
+
+    index = (Path(__file__).resolve().parents[1] / "src" / "viodigital" / "web" / "index.html").read_text(encoding="utf-8")
+    assert "Validador Oficial" not in index
+    assert "Validador Gratuito" in index

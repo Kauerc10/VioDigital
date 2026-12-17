@@ -20,7 +20,7 @@ O VioDigital é uma aplicação de conferência e validação notarial de docume
 - Biblioteca Python disponível para automação e integração em ERPs notariais.
 
 ## Links Canônicos
-- Site Oficial: https://vioweb.vercel.app/
+- Site: https://vioweb.vercel.app/
 - Validador CRLV-e: https://vioweb.vercel.app/validar-crlv
 - Validador CNH: https://vioweb.vercel.app/validar-cnh
 - Validador ATPV-e: https://vioweb.vercel.app/validar-atpv

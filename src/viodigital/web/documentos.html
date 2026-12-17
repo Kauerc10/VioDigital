@@ -105,6 +105,23 @@
           </div>
         </div>
 
+        <section id="documento-de-teste" style="margin-top:2rem; padding:1.25rem; border:1px dashed var(--border-color); border-radius:12px;">
+          <h3 style="margin:0 0 .5rem; font-size:1.05rem; color:var(--text-main);">Quer só testar? Use o documento de teste</h3>
+          <p style="margin:0 0 1rem;">
+            Não tem um CRLV-e à mão? Baixe o <strong>documento sintético</strong> abaixo (dados fictícios: <code>JOAO DA SILVA</code>, placa <code>ABC1D23</code>) e arraste para o <a href="/">validador</a>, ou abra a imagem e use <code>Ctrl+V</code>.
+          </p>
+          <div style="display:flex; gap:1rem; align-items:flex-start; flex-wrap:wrap;">
+            <a href="/static/exemplo-crlv-teste.png" download="exemplo-crlv-teste.png">
+              <img src="/static/exemplo-crlv-teste.png" alt="Documento de teste sintético com QR Code, dados fictícios" width="180" loading="lazy" style="border-radius:8px; border:1px solid #ddd;">
+            </a>
+            <div style="flex:1; min-width:240px;">
+              <p style="margin:0 0 .5rem;"><strong>O que você deve ver:</strong> os campos são lidos e formatados (placa, RENAVAM, chassi, proprietário), mas o selo mostra <strong>NÃO CONFERE</strong>.</p>
+              <p style="margin:0 0 .75rem;">Isso é o comportamento correto. O QR foi assinado com uma chave de teste descartável, que não faz parte dos certificados oficiais. O VioDigital só marca como autêntico quem foi assinado pelas chaves oficiais, e é exatamente isso que impede que um documento adulterado passe.</p>
+              <a href="/static/exemplo-crlv-teste.png" download="exemplo-crlv-teste.png" class="btn btn-primary">BAIXAR DOCUMENTO DE TESTE</a>
+            </div>
+          </div>
+        </section>
+
         <h3 style="margin-top:2rem; font-size:1.05rem; color:var(--text-main);">Pesquisar na Base Completa de Templates Oficiais (Serpro / VIO)</h3>
         <div class="catalog-controls">
           <input type="text" id="template-search" class="catalog-search-input" placeholder="Filtrar por nome do documento, código do template ou órgão (ex.: CRLV, ATPV, TIE, CREA, CRA-SC, Defensor, Militar)...">

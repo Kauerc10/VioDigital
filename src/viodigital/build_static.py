@@ -88,7 +88,7 @@ SEO_DOC_PAGES: Dict[str, Dict[str, str]] = {
     "crlv": {
         "title": "Validar QR Code CRLV-e Digital e CRV-e RENAVE no PC (Grátis) — VioDigital",
         "description": "Valide gratuitamente o QR Code VIO do CRLV-e Digital (Templates 10, 12, 62, 70) e CRV-e RENAVE (Template 24) no computador por PDF, Ctrl+V ou Webcam. Extração imediata de Placa, RENAVAM, Chassi e Proprietário.",
-        "hero_title": "Validador Oficial de CRLV-e Digital e CRV-e RENAVE",
+        "hero_title": "Validador Gratuito de CRLV-e Digital e CRV-e RENAVE",
         "hero_subtitle": "Arraste o PDF do CRLV-e recebido no WhatsApp, cole um print (Ctrl+V) ou aponte o documento impresso para a webcam para validar a assinatura Serpro/SENATRAN e copiar Placa, RENAVAM, Chassi e CPF/CNPJ.",
     },
     "cnh": {

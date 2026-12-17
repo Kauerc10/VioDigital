@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=77.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -11,11 +11,34 @@ authors = [
     { name = "Helvio Junior (M4v3r1ck)", email = "helvio_junior@hotmail.com" },
 ]
 license = "MIT"
+license-files = ["LICENSE"]
 readme = "README.md"
 requires-python = ">=3.12"
+keywords = [
+    "serpro", "vio", "crlv-e", "cnh", "atpv-e", "cin", "qrcode", "icp-brasil",
+    "cryptography", "offline", "lgpd", "cartorio", "pyodide", "webassembly",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Legal Industry",
+    "Natural Language :: Portuguese (Brazilian)",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security :: Cryptography",
+    "Topic :: Utilities",
+]
 dependencies = [
     "cryptography>=42.0.0",
 ]
+
+[project.urls]
+Homepage = "https://vioweb.vercel.app"
+Source = "https://github.com/Kauerc10/VioDigital"
+Issues = "https://github.com/Kauerc10/VioDigital/issues"
+Changelog = "https://github.com/Kauerc10/VioDigital/blob/main/CHANGELOG.md"
 
 [project.scripts]
 viodigital = "viodigital.core.cli:main"
@@ -49,7 +72,7 @@ where = ["src"]
 include = ["viodigital*", "vioweb*"]
 
 [tool.setuptools.package-data]
-viodigital = ["**/*.json", "**/*.html", "**/*.css", "**/*.js"]
+viodigital = ["**/*.json", "**/*.html", "**/*.css", "**/*.js", "**/*.png", "**/*.ico", "**/*.txt"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src", "."]
