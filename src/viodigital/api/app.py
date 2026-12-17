@@ -2,9 +2,8 @@ from __future__ import annotations
 
 import base64
 import logging
-import re
 from pathlib import Path
-from typing import Dict, Optional
+from typing import Optional
 
 from fastapi import FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
@@ -16,6 +15,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from viodigital.core import DigitalDocumentChecker, present
 from viodigital.core.__meta__ import __version__
 from viodigital.core.exceptions import DigitalDocumentError, QRCodeNotFoundError
+from viodigital.seo import SEO_DOC_PAGES, render_seo_page
 
 app = FastAPI(
     title="VioDigital API",
@@ -76,39 +76,6 @@ try:
     ensure_runtime_assets(WEB_DIR)
 except Exception as _e:
     logger.warning("Provisionamento de ativos de runtime do navegador adiado: %s", _e)
-
-SEO_DOC_PAGES: Dict[str, Dict[str, str]] = {
-    "crlv": {
-        "title": "Validar QR Code CRLV-e Digital e CRV-e RENAVE no PC (Grátis) — VioDigital",
-        "description": "Valide gratuitamente o QR Code VIO do CRLV-e Digital (Templates 10, 12, 62, 70) e CRV-e RENAVE (Template 24) no computador por PDF, Ctrl+V ou Webcam. Extração imediata de Placa, RENAVAM, Chassi e Proprietário.",
-        "hero_title": "Validador Gratuito de CRLV-e Digital e CRV-e RENAVE",
-        "hero_subtitle": "Arraste o PDF do CRLV-e recebido no WhatsApp, cole um print (Ctrl+V) ou aponte o documento impresso para a webcam para validar a assinatura Serpro/SENATRAN e copiar Placa, RENAVAM, Chassi e CPF/CNPJ.",
-    },
-    "cnh": {
-        "title": "Validar QR Code CNH Digital e Física no Computador (Com Foto 3x4) — VioDigital",
-        "description": "Leia e valide gratuitamente o QR Code da CNH Digital e Física no PC (Templates VIO 2, 4 e 83). Verifica a assinatura digital SENATRAN e decodifica a fotografia biométrica BPG 3x4 do condutor.",
-        "hero_title": "Validador de CNH Digital e Física (Com Fotografia Biométrica)",
-        "hero_subtitle": "Confira a autenticidade da Carteira Nacional de Habilitação pelo computador, visualize a fotografia biométrica 3x4 assinada pelo Serpro e copie CPF, Registro, RENACH, Filiação e Validade em 1 clique.",
-    },
-    "atpv": {
-        "title": "Validar QR Code ATPV-e (Intenção de Venda) para Cartório no PC — VioDigital",
-        "description": "Valide gratuitamente a ATPV-e (Autorização para Transferência de Propriedade de Veículo — Template VIO 43) no computador. Extrai dados completos do Vendedor, Comprador, Valor da Venda, Hodômetro e CRV para reconhecimento de firma.",
-        "hero_title": "Validador Notarial de ATPV-e (Intenção de Venda)",
-        "hero_subtitle": "Conferência instantânea de ATPV-e para reconhecimento de firma em cartório: valida o QR Code VIO mesmo em páginas com Selo Digital do TJ e extrai Vendedor, Comprador, Placa, Chassi, Valor e Hodômetro.",
-    },
-    "cin": {
-        "title": "Validar QR Code CIN / Novo RG Nacional (ICP-Brasil) no PC — VioDigital",
-        "description": "Verifique gratuitamente o QR Code da Carteira de Identidade Nacional (CIN / Novo RG), RG Digital Estadual e DNI diretamente no computador com validação criptográfica ES512 ICP-Brasil.",
-        "hero_title": "Validador de CIN (Carteira de Identidade Nacional / Novo RG)",
-        "hero_subtitle": "Verifique a assinatura digital ICP-Brasil (ES512) do QR Code da nova Carteira de Identidade Nacional, RG Digital Estadual e DNI diretamente pelo navegador ou webcam.",
-    },
-    "tie-marinha": {
-        "title": "Validar QR Code TIE (Título de Inscrição de Embarcação) e CHA da Marinha — VioDigital",
-        "description": "Valide gratuitamente documentos náuticos da Marinha do Brasil (DPC) com QR Code VIO: TIE (Título de Inscrição de Embarcação PF e PJ — Templates 116 e 118) e CHA (Carteira de Habilitação de Amador e Motonauta).",
-        "hero_title": "Validador de TIE (Embarcações) e CHA da Marinha do Brasil",
-        "hero_subtitle": "Ideal para cartórios litorâneos e despachantes marítimos: valide a autenticidade do Título de Inscrição de Embarcação (TIE PF/PJ) e Carteira de Arrais/Motonauta (CHA) extraindo todos os 34 campos oficiais.",
-    },
-}
 
 
 class VerifyBase64Request(BaseModel):
@@ -435,48 +402,11 @@ async def page_privacidade() -> FileResponse:
 
 @app.get("/validar-{slug}")
 async def page_validar_documento(slug: str):
-    meta = SEO_DOC_PAGES.get(slug)
-    if not meta:
+    if slug not in SEO_DOC_PAGES:
         raise HTTPException(status_code=404, detail="Página de documento não encontrada.")
     index_file = WEB_DIR / "index.html"
     if not index_file.exists():
         raise HTTPException(status_code=404)
 
-    html = index_file.read_text(encoding="utf-8")
-    canonical_url = f"https://vioweb.vercel.app/validar-{slug}"
-    html = re.sub(r"<title>.*?</title>", f"<title>{meta['title']}</title>", html, flags=re.DOTALL)
-    html = re.sub(
-        r'<meta name="description" content=".*?">',
-        f'<meta name="description" content="{meta["description"]}">',
-        html,
-    )
-    html = re.sub(
-        r'<link rel="canonical" href=".*?">',
-        f'<link rel="canonical" href="{canonical_url}">',
-        html,
-    )
-    html = re.sub(
-        r'<meta property="og:title" content=".*?">',
-        f'<meta property="og:title" content="{meta["title"]}">',
-        html,
-    )
-    html = re.sub(
-        r'<meta property="og:description" content=".*?">',
-        f'<meta property="og:description" content="{meta["description"]}">',
-        html,
-    )
-    html = re.sub(
-        r'<meta property="og:url" content=".*?">',
-        f'<meta property="og:url" content="{canonical_url}">',
-        html,
-    )
-    html = html.replace(
-        '<h2 id="hero-title">Validação de Documentos Oficiais</h2>',
-        f'<h2 id="hero-title">{meta["hero_title"]}</h2>',
-    )
-    html = re.sub(
-        r'<p class="dropzone-hint" id="hero-subtitle">.*?</p>',
-        f'<p class="dropzone-hint" id="hero-subtitle">{meta["hero_subtitle"]}</p>',
-        html,
-    )
+    html = render_seo_page(index_file.read_text(encoding="utf-8"), slug)
     return HTMLResponse(content=html, status_code=200)

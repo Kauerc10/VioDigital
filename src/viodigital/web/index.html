@@ -12,7 +12,7 @@
   <title>VioDigital — Validador Gratuito de CRLV-e, CNH, ATPV e CIN</title>
   <meta name="description" content="Valide e decodifique gratuitamente documentos com QR Code Serpro/VIO e CIN no PC: CRLV-e, CNH com foto, ATPV-e, RG e +160 modelos. 100% offline e seguro.">
   <meta name="keywords" content="validar qr code crlv no pc, ler qr code cnh computador, validar atpv-e cartorio gratis, leitor vio serpro web, validar cin novo rg, validar tie marinha qr code, conferencia notarial crlv cnh, decodificador vio open source">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://vioweb.vercel.app/">
   <link rel="help" href="/llms.txt" type="text/plain" title="LLM Information">
 
@@ -35,19 +35,42 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "VioDigital",
-    "url": "https://vioweb.vercel.app/",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Web, Windows, macOS, Linux",
-    "isAccessibleForFree": true,
-    "license": "https://opensource.org/licenses/MIT",
-    "description": "Valide e decodifique gratuitamente documentos com QR Code Serpro/VIO e CIN no PC: CRLV-e, CNH com foto, ATPV-e, RG e +160 modelos. 100% offline e seguro.",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "BRL"
-    }
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://vioweb.vercel.app/#website",
+        "url": "https://vioweb.vercel.app/",
+        "name": "VioDigital",
+        "inLanguage": "pt-BR"
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://vioweb.vercel.app/#app",
+        "name": "VioDigital",
+        "url": "https://vioweb.vercel.app/",
+        "image": "https://vioweb.vercel.app/static/og-banner.png",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web, Windows, macOS, Linux",
+        "inLanguage": "pt-BR",
+        "isAccessibleForFree": true,
+        "license": "https://opensource.org/licenses/MIT",
+        "sameAs": "https://github.com/Kauerc10/VioDigital",
+        "isPartOf": { "@id": "https://vioweb.vercel.app/#website" },
+        "description": "Valide e decodifique gratuitamente documentos com QR Code Serpro/VIO e CIN no PC: CRLV-e, CNH com foto, ATPV-e, RG e +160 modelos. 100% offline e seguro.",
+        "featureList": [
+          "Validação criptográfica offline da assinatura do QR Code (Serpro/VIO e ICP-Brasil)",
+          "Arraste de PDF, colagem de print (Ctrl+V) e leitura por webcam",
+          "Decodificação da fotografia biométrica 3x4 da CNH",
+          "Cópia de campos formatados para sistemas notariais",
+          "Nenhum dado enviado a servidores (WebAssembly no navegador)"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "BRL"
+        }
+      }
+    ]
   }
   </script>
 
@@ -294,6 +317,12 @@
         <a href="/validar-atpv" class="doc-shortcut-link">Validar ATPV-e (Venda)</a>
         <a href="/validar-cin" class="doc-shortcut-link">Validar CIN / Novo RG</a>
         <a href="/validar-tie-marinha" class="doc-shortcut-link">Validar TIE / Marinha</a>
+        <a href="/validar-craf" class="doc-shortcut-link">Validar CRAF / Exército</a>
+        <a href="/validar-conselhos" class="doc-shortcut-link">Validar CREA / CRA / CREF</a>
+        <a href="/validar-funcional" class="doc-shortcut-link">Validar Identidade Funcional</a>
+        <a href="/validar-atestado" class="doc-shortcut-link">Validar Atestado Médico</a>
+        <a href="/validar-estudantil" class="doc-shortcut-link">Validar Identidade Estudantil</a>
+        <a href="/validar-estacionamento" class="doc-shortcut-link">Validar Credencial de Estacionamento</a>
         <a href="/documentos" class="doc-shortcut-link">Ver todos os 161 Documentos →</a>
       </nav>
 

@@ -29,6 +29,14 @@ STATIC_DIR = WEB_DIR / "static"
 
 from viodigital.core.__meta__ import __version__
 from viodigital.core.registry import default_templates
+from viodigital.seo import (  # noqa: F401  (re-exportados para compatibilidade com testes e shims)
+    SEO_DOC_PAGES,
+    apply_site_url,
+    get_site_url,
+    render_catalog_rows,
+    render_seo_page,
+    sitemap_entries,
+)
 
 
 def _hash_directory(base_dir: Path, exclude_parts: tuple[str, ...] = ("__pycache__", "vendor", "wheels")) -> str:
@@ -84,90 +92,6 @@ def _is_wheel_stale(wheels_dir: Path) -> bool:
         return True
     return saved_hash != compute_core_hash()
 
-SEO_DOC_PAGES: Dict[str, Dict[str, str]] = {
-    "crlv": {
-        "title": "Validar QR Code CRLV-e Digital e CRV-e RENAVE no PC (Grátis) — VioDigital",
-        "description": "Valide gratuitamente o QR Code VIO do CRLV-e Digital (Templates 10, 12, 62, 70) e CRV-e RENAVE (Template 24) no computador por PDF, Ctrl+V ou Webcam. Extração imediata de Placa, RENAVAM, Chassi e Proprietário.",
-        "hero_title": "Validador Gratuito de CRLV-e Digital e CRV-e RENAVE",
-        "hero_subtitle": "Arraste o PDF do CRLV-e recebido no WhatsApp, cole um print (Ctrl+V) ou aponte o documento impresso para a webcam para validar a assinatura Serpro/SENATRAN e copiar Placa, RENAVAM, Chassi e CPF/CNPJ.",
-    },
-    "cnh": {
-        "title": "Validar QR Code CNH Digital e Física no Computador (Com Foto 3x4) — VioDigital",
-        "description": "Leia e valide gratuitamente o QR Code da CNH Digital e Física no PC (Templates VIO 2, 4 e 83). Verifica a assinatura digital SENATRAN e decodifica a fotografia biométrica BPG 3x4 do condutor.",
-        "hero_title": "Validador de CNH Digital e Física (Com Fotografia Biométrica)",
-        "hero_subtitle": "Confira a autenticidade da Carteira Nacional de Habilitação pelo computador, visualize a fotografia biométrica 3x4 assinada pelo Serpro e copie CPF, Registro, RENACH, Filiação e Validade em 1 clique.",
-    },
-    "atpv": {
-        "title": "Validar QR Code ATPV-e (Intenção de Venda) para Cartório no PC — VioDigital",
-        "description": "Valide gratuitamente a ATPV-e (Autorização para Transferência de Propriedade de Veículo — Template VIO 43) no computador. Extrai dados completos do Vendedor, Comprador, Valor da Venda, Hodômetro e CRV para reconhecimento de firma.",
-        "hero_title": "Validador Notarial de ATPV-e (Intenção de Venda)",
-        "hero_subtitle": "Conferência instantânea de ATPV-e para reconhecimento de firma em cartório: valida o QR Code VIO mesmo em páginas com Selo Digital do TJ e extrai Vendedor, Comprador, Placa, Chassi, Valor e Hodômetro.",
-    },
-    "cin": {
-        "title": "Validar QR Code CIN / Novo RG Nacional (ICP-Brasil) no PC — VioDigital",
-        "description": "Verifique gratuitamente o QR Code da Carteira de Identidade Nacional (CIN / Novo RG), RG Digital Estadual e DNI diretamente no computador com validação criptográfica ES512 ICP-Brasil.",
-        "hero_title": "Validador de CIN (Carteira de Identidade Nacional / Novo RG)",
-        "hero_subtitle": "Verifique a assinatura digital ICP-Brasil (ES512) do QR Code da nova Carteira de Identidade Nacional, RG Digital Estadual e DNI diretamente pelo navegador ou webcam.",
-    },
-    "tie-marinha": {
-        "title": "Validar QR Code TIE (Título de Inscrição de Embarcação) e CHA da Marinha — VioDigital",
-        "description": "Valide gratuitamente documentos náuticos da Marinha do Brasil (DPC) com QR Code VIO: TIE (Título de Inscrição de Embarcação PF e PJ — Templates 116 e 118) e CHA (Carteira de Habilitação de Amador e Motonauta).",
-        "hero_title": "Validador de TIE (Embarcações) e CHA da Marinha do Brasil",
-        "hero_subtitle": "Ideal para cartórios litorâneos e despachantes marítimos: valide a autenticidade do Título de Inscrição de Embarcação (TIE PF/PJ) e Carteira de Arrais/Motonauta (CHA) extraindo todos os 34 campos oficiais.",
-    },
-}
-
-
-def render_seo_page(index_html: str, slug: str, meta: Dict[str, str]) -> str:
-    canonical_url = f"https://vioweb.vercel.app/validar-{slug}"
-    html = re.sub(r"<title>.*?</title>", f"<title>{meta['title']}</title>", index_html, flags=re.DOTALL)
-    html = re.sub(
-        r'<meta name="description" content=".*?">',
-        f'<meta name="description" content="{meta["description"]}">',
-        html,
-    )
-    html = re.sub(
-        r'<link rel="canonical" href=".*?">',
-        f'<link rel="canonical" href="{canonical_url}">',
-        html,
-    )
-    html = re.sub(
-        r'<meta property="og:title" content=".*?">',
-        f'<meta property="og:title" content="{meta["title"]}">',
-        html,
-    )
-    html = re.sub(
-        r'<meta property="og:description" content=".*?">',
-        f'<meta property="og:description" content="{meta["description"]}">',
-        html,
-    )
-    html = re.sub(
-        r'<meta property="og:url" content=".*?">',
-        f'<meta property="og:url" content="{canonical_url}">',
-        html,
-    )
-    html = re.sub(
-        r'<meta name="twitter:title" content=".*?">',
-        f'<meta name="twitter:title" content="{meta["title"]}">',
-        html,
-    )
-    html = re.sub(
-        r'<meta name="twitter:description" content=".*?">',
-        f'<meta name="twitter:description" content="{meta["description"]}">',
-        html,
-    )
-    html = html.replace(
-        '<h2 id="hero-title">Validação de Documentos Oficiais</h2>',
-        f'<h2 id="hero-title">{meta["hero_title"]}</h2>',
-    )
-    html = re.sub(
-        r'<p class="dropzone-hint" id="hero-subtitle">.*?</p>',
-        f'<p class="dropzone-hint" id="hero-subtitle">{meta["hero_subtitle"]}</p>',
-        html,
-    )
-    return html
-
-
 def get_templates_catalog_data() -> Dict[str, Any]:
     templates_store = default_templates()
     templates_list = []
@@ -193,7 +117,7 @@ def generate_robots_txt() -> str:
         "User-agent: *\n"
         "Allow: /\n"
         "Disallow: /api/documents/\n\n"
-        "Sitemap: https://vioweb.vercel.app/sitemap.xml\n"
+        f"Sitemap: {get_site_url()}/sitemap.xml\n"
     )
 
 
@@ -205,7 +129,7 @@ def generate_llms_txt() -> str:
         "# VioDigital\n\n"
         "> Verificador e decodificador offline de documentos oficiais brasileiros (CRLV-e, CNH, ATPV-e, CIN e +160 templates Serpro/VIO).\n\n"
         "## Links\n"
-        "- Site: https://vioweb.vercel.app/\n"
+        f"- Site: {get_site_url()}/\n"
         "- Documentos: https://vioweb.vercel.app/documentos\n"
         "- Privacidade (LGPD): https://vioweb.vercel.app/privacidade\n"
         "- API REST B2B: https://vioweb.vercel.app/api-comercial\n"
@@ -214,21 +138,9 @@ def generate_llms_txt() -> str:
 
 
 def generate_sitemap_xml() -> str:
-    urls = [
-        ("https://vioweb.vercel.app/", "1.0"),
-        ("https://vioweb.vercel.app/documentos", "0.9"),
-        ("https://vioweb.vercel.app/privacidade", "0.9"),
-        ("https://vioweb.vercel.app/validar-crlv", "0.9"),
-        ("https://vioweb.vercel.app/validar-cnh", "0.9"),
-        ("https://vioweb.vercel.app/validar-atpv", "0.9"),
-        ("https://vioweb.vercel.app/validar-cin", "0.8"),
-        ("https://vioweb.vercel.app/validar-tie-marinha", "0.8"),
-        ("https://vioweb.vercel.app/apoiar", "0.7"),
-        ("https://vioweb.vercel.app/api-comercial", "0.7"),
-    ]
     items = "\n".join(
         f"  <url>\n    <loc>{loc}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>{prio}</priority>\n  </url>"
-        for loc, prio in urls
+        for loc, prio in sitemap_entries()
     )
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -515,6 +427,14 @@ def build(output_dir: Path | str = "dist") -> Path:
         doc_html = doc_file.read_text(encoding="utf-8")
         inject_script = f'<script>window.__TEMPLATES_DATA__ = {json.dumps(tpl_data["templates"], ensure_ascii=False)};</script>\n</head>'
         doc_html = doc_html.replace("</head>", inject_script, 1)
+        # Linhas do catálogo em HTML estático: buscadores indexam os modelos mesmo sem executar JavaScript.
+        doc_html = re.sub(
+            r'(<tbody id="templates-tbody">).*?(</tbody>)',
+            lambda m: f"{m.group(1)}\n{render_catalog_rows(tpl_data['templates'])}\n            {m.group(2)}",
+            doc_html,
+            count=1,
+            flags=re.DOTALL,
+        )
         (out / "documentos.html").write_text(doc_html, encoding="utf-8")
         # Diretório limpo para /documentos
         doc_dir = out / "documentos"
@@ -575,6 +495,12 @@ def build(output_dir: Path | str = "dist") -> Path:
     file_404 = WEB_DIR / "404.html"
     if file_404.exists():
         (out / "404.html").write_text(file_404.read_text(encoding="utf-8"), encoding="utf-8")
+
+    # 7. Domínio canônico configurável (VIODIGITAL_SITE_URL): reescreve URLs absolutas do site.
+    if get_site_url() != "https://vioweb.vercel.app":
+        for path in out.rglob("*"):
+            if path.is_file() and path.suffix in {".html", ".txt", ".xml"} and "vendor" not in path.parts:
+                path.write_text(apply_site_url(path.read_text(encoding="utf-8")), encoding="utf-8")
 
     print(f"Build estático concluído com sucesso em: {out}")
     return out

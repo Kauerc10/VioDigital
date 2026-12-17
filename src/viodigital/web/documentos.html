@@ -27,6 +27,45 @@
   <meta name="twitter:image" content="https://vioweb.vercel.app/static/og-banner.png">
 
   <link rel="stylesheet" href="/static/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://vioweb.vercel.app/documentos#page",
+        "url": "https://vioweb.vercel.app/documentos",
+        "name": "Catálogo de documentos que o VioDigital valida (Serpro/VIO e CIN)",
+        "inLanguage": "pt-BR",
+        "isPartOf": { "@type": "WebSite", "name": "VioDigital", "url": "https://vioweb.vercel.app/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "VioDigital", "item": "https://vioweb.vercel.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Documentos", "item": "https://vioweb.vercel.app/documentos" }
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "name": "Validadores por tipo de documento",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "CRLV-e e CRV-e", "url": "https://vioweb.vercel.app/validar-crlv" },
+          { "@type": "ListItem", "position": 2, "name": "CNH Digital", "url": "https://vioweb.vercel.app/validar-cnh" },
+          { "@type": "ListItem", "position": 3, "name": "ATPV-e", "url": "https://vioweb.vercel.app/validar-atpv" },
+          { "@type": "ListItem", "position": 4, "name": "CIN / Novo RG", "url": "https://vioweb.vercel.app/validar-cin" },
+          { "@type": "ListItem", "position": 5, "name": "TIE e CHA da Marinha", "url": "https://vioweb.vercel.app/validar-tie-marinha" },
+          { "@type": "ListItem", "position": 6, "name": "CRAF e Guia de Tráfego", "url": "https://vioweb.vercel.app/validar-craf" },
+          { "@type": "ListItem", "position": 7, "name": "Carteiras de conselhos profissionais", "url": "https://vioweb.vercel.app/validar-conselhos" },
+          { "@type": "ListItem", "position": 8, "name": "Identidades funcionais, militares e policiais", "url": "https://vioweb.vercel.app/validar-funcional" },
+          { "@type": "ListItem", "position": 9, "name": "Atestado Médico Digital", "url": "https://vioweb.vercel.app/validar-atestado" },
+          { "@type": "ListItem", "position": 10, "name": "Identidade Estudantil", "url": "https://vioweb.vercel.app/validar-estudantil" },
+          { "@type": "ListItem", "position": 11, "name": "Credencial de Estacionamento", "url": "https://vioweb.vercel.app/validar-estacionamento" }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <div class="top-brand-bar"></div>
@@ -76,32 +115,38 @@
           <a href="/validar-atpv" class="doc-shortcut-link">Validar ATPV-e (Venda)</a>
           <a href="/validar-cin" class="doc-shortcut-link">Validar CIN / Novo RG</a>
           <a href="/validar-tie-marinha" class="doc-shortcut-link">Validar TIE / Marinha</a>
+          <a href="/validar-craf" class="doc-shortcut-link">Validar CRAF / Exército</a>
+          <a href="/validar-conselhos" class="doc-shortcut-link">Validar CREA / CRA / CREF</a>
+          <a href="/validar-funcional" class="doc-shortcut-link">Validar Identidade Funcional</a>
+          <a href="/validar-atestado" class="doc-shortcut-link">Validar Atestado Médico</a>
+          <a href="/validar-estudantil" class="doc-shortcut-link">Validar Identidade Estudantil</a>
+          <a href="/validar-estacionamento" class="doc-shortcut-link">Validar Credencial de Estacionamento</a>
         </div>
 
         <div class="seo-catalog-grid">
           <div class="seo-catalog-item">
             <h4>1. Trânsito e Veículos (SENATRAN / DETRAN / PRF)</h4>
-            <p>CRLV-e Digital (Templates 10, 12, 62, 70), CRV-e RENAVE (Template 24), CNH Digital e Física com Foto Biométrica (Templates 2, 4, 83), ATPV-e — Intenção de Venda (Template 43), Placa Veicular Mercosul (11, 17), Credencial de Estacionamento Idoso/PcD (95, 162), Boletim de Acidente PRF (50, 51) e Carteira de Instrutor (237).</p>
+            <p>CRLV-e Digital (Templates 10, 12, 62, 70), CRV-e RENAVE (Template 24), CNH Digital e Física com Foto Biométrica (Templates 2, 4, 83), ATPV-e — Intenção de Venda (Template 43), Placa Veicular Mercosul (11, 17), Credencial de Estacionamento Idoso/PcD (95, 162), Boletim de Acidente PRF (50, 51) e Carteira de Instrutor (237). <a href="/validar-crlv">CRLV-e</a> · <a href="/validar-cnh">CNH</a> · <a href="/validar-atpv">ATPV-e</a> · <a href="/validar-estacionamento">Estacionamento</a>.</p>
           </div>
           <div class="seo-catalog-item">
             <h4>2. Identificação Civil Nacional</h4>
-            <p>CIN — Carteira de Identidade Nacional / Novo RG (padrão JWS ES512 ICP-Brasil), RG Digital Estadual (91, 92), DNI — Documento Nacional de Identidade (8, 9, 73), CPF Digital (25) e Identidade Estudantil MEC (23, 236).</p>
+            <p>CIN — Carteira de Identidade Nacional / Novo RG (padrão JWS ES512 ICP-Brasil), RG Digital Estadual (91, 92), DNI — Documento Nacional de Identidade (8, 9, 73), CPF Digital (25) e Identidade Estudantil MEC (23, 236). <a href="/validar-cin">CIN / RG / DNI</a> · <a href="/validar-estudantil">Estudantil</a>.</p>
           </div>
           <div class="seo-catalog-item">
             <h4>3. Marinha do Brasil / Embarcações (DPC)</h4>
-            <p>TIE — Título de Inscrição de Embarcação PF e PJ (Templates 116, 118 — 34 campos para escrituras e transferências náuticas), CHA — Carteira de Habilitação de Amador e Motonauta (97, 104, 110) e Certificados DPC (141, 151, 167).</p>
+            <p>TIE — Título de Inscrição de Embarcação PF e PJ (Templates 116, 118 — 34 campos para escrituras e transferências náuticas), CHA — Carteira de Habilitação de Amador e Motonauta (97, 104, 110) e Certificados DPC (141, 151, 167). <a href="/validar-tie-marinha">Validar TIE e CHA</a>.</p>
           </div>
           <div class="seo-catalog-item">
             <h4>4. Exército, Armas (SFPC) e Segurança Pública</h4>
-            <p>CRAF — Certificado de Registro de Arma de Fogo (52), Guia de Tráfego do Exército (53), Identidades Militares do Exército (108) e FAB (79), além de Identidades Funcionais de Polícia, Bombeiros, PM e Guardas Municipais.</p>
+            <p>CRAF — Certificado de Registro de Arma de Fogo (52), Guia de Tráfego do Exército (53), Identidades Militares do Exército (108) e FAB (79), além de Identidades Funcionais de Polícia, Bombeiros, PM e Guardas Municipais. <a href="/validar-craf">CRAF e Guia</a> · <a href="/validar-funcional">Identidades funcionais</a>.</p>
           </div>
           <div class="seo-catalog-item">
             <h4>5. Conselhos Profissionais e Funcional</h4>
-            <p>Carteiras Profissionais do CREA (PR, RS, RN, SE, CE, TO, AL), CRA (incluindo CRA-SC, CRA-SP, CRA-RS, CRA-PR, CRA-ES, CRA-BA), CREF, CREFITO, CFN, CONFERP, Magistrados (TJ), Ministério Público (MP) e Defensoria Pública (DPE).</p>
+            <p>Carteiras Profissionais do CREA (PR, RS, RN, SE, CE, TO, AL), CRA (incluindo CRA-SC, CRA-SP, CRA-RS, CRA-PR, CRA-ES, CRA-BA), CREF, CREFITO, CFN, CONFERP, Magistrados (TJ), Ministério Público (MP) e Defensoria Pública (DPE). <a href="/validar-conselhos">Carteiras de conselhos</a> · <a href="/validar-funcional">Funcional</a>.</p>
           </div>
           <div class="seo-catalog-item">
             <h4>6. Saúde, Trabalho e Administração Federal</h4>
-            <p>Atestado Médico Digital do Ministério da Saúde (31), CAT — Comunicação de Acidente de Trabalho (229) e Extratos CAUC, SICONFI e Nota CAPAG do Tesouro Nacional.</p>
+            <p>Atestado Médico Digital do Ministério da Saúde (31), CAT — Comunicação de Acidente de Trabalho (229) e Extratos CAUC, SICONFI e Nota CAPAG do Tesouro Nacional. <a href="/validar-atestado">Validar Atestado Médico</a>.</p>
           </div>
         </div>
 

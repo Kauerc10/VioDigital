@@ -19,12 +19,23 @@ O VioDigital é uma aplicação de conferência e validação notarial de docume
 - Nenhum dado, documento, foto ou payload é enviado para a rede durante a validação.
 - Biblioteca Python disponível para automação e integração em ERPs notariais.
 
+## Observação
+- Projeto independente e de código aberto (MIT), sem vínculo com Serpro, SENATRAN, DETRANs ou órgãos emissores.
+- A validação atesta autenticidade na emissão; situação posterior exige consulta ao órgão emissor.
+
 ## Links Canônicos
 - Site: https://vioweb.vercel.app/
 - Validador CRLV-e: https://vioweb.vercel.app/validar-crlv
 - Validador CNH: https://vioweb.vercel.app/validar-cnh
 - Validador ATPV-e: https://vioweb.vercel.app/validar-atpv
 - Validador CIN / Novo RG: https://vioweb.vercel.app/validar-cin
+- Validador TIE e CHA da Marinha: https://vioweb.vercel.app/validar-tie-marinha
+- Validador CRAF e Guia de Tráfego do Exército: https://vioweb.vercel.app/validar-craf
+- Validador de carteiras de conselhos (CREA, CRA, CREF, CREFITO): https://vioweb.vercel.app/validar-conselhos
+- Validador de identidades funcionais, militares e policiais: https://vioweb.vercel.app/validar-funcional
+- Validador de Atestado Médico Digital (Ministério da Saúde): https://vioweb.vercel.app/validar-atestado
+- Validador de Identidade Estudantil (MEC): https://vioweb.vercel.app/validar-estudantil
+- Validador de Credencial de Estacionamento (idoso e PcD): https://vioweb.vercel.app/validar-estacionamento
 - Catálogo de Documentos: https://vioweb.vercel.app/documentos
 - Política de Privacidade: https://vioweb.vercel.app/privacidade
 - API REST B2B: https://vioweb.vercel.app/api-comercial

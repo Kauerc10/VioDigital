@@ -376,7 +376,8 @@ body {
   gap: 0.55rem;
 }
 
-.brand h1 {
+.brand h1,
+.brand .brand-name {
   font-size: 1.25rem;
   font-weight: 800;
   letter-spacing: 0.02em;
@@ -495,6 +496,7 @@ body {
   margin-bottom: 0.35rem;
 }
 
+.dropzone h1,
 .dropzone h2 {
   font-size: 1.25rem;
   font-weight: 700;
@@ -1950,7 +1952,8 @@ a.nav-link-btn {
 }
 
 @media (max-width: 640px) {
-  .brand h1 {
+  .brand h1,
+  .brand .brand-name {
     font-size: 1.1rem;
   }
 
@@ -1962,6 +1965,7 @@ a.nav-link-btn {
     padding: 1.75rem 1.1rem;
   }
 
+  .dropzone h1,
   .dropzone h2 {
     font-size: 1.1rem;
   }
@@ -2076,4 +2080,53 @@ a.nav-link-btn {
     bottom: 1rem;
     text-align: center;
   }
+}
+
+
+/* Landing pages SEO (/validar-*): conteúdo único por documento */
+.seo-landing-block {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1rem 1.15rem;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.seo-landing-block h2 {
+  font-size: 1.05rem;
+  color: var(--text-main);
+  margin-bottom: 0.5rem;
+}
+
+.seo-landing-block h3,
+.seo-landing-faq-title {
+  font-size: 0.95rem;
+  color: var(--text-main);
+  margin: 0 0 0.5rem;
+}
+
+.seo-landing-faq-title {
+  margin-top: 0.4rem;
+}
+
+.seo-landing-steps,
+.seo-landing-list {
+  margin: 0.6rem 0 0.4rem 1.2rem;
+  padding: 0;
+}
+
+.seo-landing-list {
+  list-style: none;
+  margin-left: 0;
+}
+
+.seo-landing-list li {
+  padding: 0.2rem 0;
+}
+
+.seo-landing-muted {
+  color: var(--text-muted);
+  font-size: 0.8rem;
 }

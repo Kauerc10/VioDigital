@@ -7,6 +7,20 @@ e este projeto adere ao [Versionamento Semântico (SemVer)](https://semver.org/l
 
 ## [Unreleased]
 
+### Added
+- **SEO por documento**: seis novas landing pages (`/validar-craf`, `/validar-conselhos`, `/validar-funcional`, `/validar-atestado`, `/validar-estudantil`, `/validar-estacionamento`), somando 11 páginas, cada uma com `<title>`, descrição, canonical, Open Graph, `<h1>` único, lista de modelos reconhecidos e FAQ próprios.
+- Dados estruturados JSON-LD (`WebSite`, `WebApplication`, `BreadcrumbList`, `FAQPage`, `CollectionPage`, `ItemList`), com o FAQ idêntico ao texto visível.
+- Módulo `viodigital.seo` como fonte única de SEO, compartilhado pelo build estático e pela API FastAPI (antes duplicado).
+- Catálogo de `/documentos` renderizado em HTML estático no build (visível a crawlers sem JavaScript).
+- Variável `VIODIGITAL_SITE_URL` para trocar o domínio canônico (canonical, sitemap, robots, Open Graph, `llms.txt`) sem editar código.
+- Documento de teste sintético (`exemplo-crlv-teste.png`) em `/documentos`, gerado por `scripts/gerar_documento_teste.py`.
+- Testes `tests/test_seo.py` e novos testes de prontidão de lançamento.
+
+### Changed
+- Site deixa de se apresentar como "Validador Oficial" e passa a "Validador Gratuito", coerente com o aviso de não afiliação.
+- Metadados do pacote PyPI (`pyproject.toml`), `README` com imagens absolutas e smoke test do wheel antes da publicação.
+- `sitemap.xml`, `llms.txt` e atalhos da home passam a listar todas as páginas de validação.
+
 ## [0.2.0] - 2026-11-18
 
 ### Added
