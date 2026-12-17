@@ -16,6 +16,11 @@ e este projeto adere ao [Versionamento Semântico (SemVer)](https://semver.org/l
 - Documento de teste sintético (`exemplo-crlv-teste.png`) em `/documentos`, gerado por `scripts/gerar_documento_teste.py`.
 - Testes `tests/test_seo.py` e novos testes de prontidão de lançamento.
 
+### Fixed
+- FAQ das landing pages e JSON-LD deixam de afirmar que o documento inteiro é verificado: a assinatura cobre os dados do QR Code, e o usuário deve comparar os campos extraídos com o documento apresentado.
+- `VIODIGITAL_SITE_URL` agora exige uma origem HTTP(S) válida (sem credenciais, caminho, query ou fragmento; barra final opcional) e a troca de domínio ocorre em uma única passada, sem duplicar subdomínios como `docs.vioweb.vercel.app`.
+- Instrução do documento de teste usa o texto real do selo ("Assinatura Inválida / Não Autêntico").
+
 ### Changed
 - Site deixa de se apresentar como "Validador Oficial" e passa a "Validador Gratuito", coerente com o aviso de não afiliação.
 - Metadados do pacote PyPI (`pyproject.toml`), `README` com imagens absolutas e smoke test do wheel antes da publicação.

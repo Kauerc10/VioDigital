@@ -15,6 +15,7 @@ import json
 import os
 import re
 from typing import Any, Dict, Iterable, List, Tuple
+from urllib.parse import urlsplit
 
 from viodigital.seo_content import CORE_PAGES, OFFICIAL_QA, PRIVACY_QA, SEO_DOC_PAGES, howto_qa
 
@@ -26,23 +27,56 @@ LANDING_ORDER: Tuple[str, ...] = tuple(SEO_DOC_PAGES.keys())
 _PRIORITY = {"crlv": "0.9", "cnh": "0.9", "atpv": "0.9", "cin": "0.9"}
 
 
+_HOST_RE = re.compile(r"[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*")
+
+
+def _normalize_origin(raw: str) -> str:
+    """Valida e normaliza uma origem HTTP(S): ``esquema://host[:porta]``, sem barra final."""
+    value = raw.strip()
+    try:
+        parts = urlsplit(value)
+        port = parts.port
+    except ValueError as exc:
+        raise ValueError(f"VIODIGITAL_SITE_URL inválida: {raw!r} ({exc})") from exc
+    host = (parts.hostname or "").lower()
+    problems = []
+    if parts.scheme not in ("http", "https"):
+        problems.append("use http:// ou https://")
+    if not host or not _HOST_RE.fullmatch(host):
+        problems.append("host inválido")
+    if parts.username is not None or parts.password is not None:
+        problems.append("sem credenciais")
+    if parts.path not in ("", "/") or parts.query or parts.fragment or "?" in value or "#" in value:
+        problems.append("sem caminho, query ou fragmento")
+    if problems:
+        raise ValueError(f"VIODIGITAL_SITE_URL inválida ({'; '.join(problems)}): {raw!r}")
+    netloc = host if port is None else f"{host}:{port}"
+    return f"{parts.scheme}://{netloc}"
+
+
 def get_site_url() -> str:
-    """URL canônica do site (sem barra final), configurável por VIODIGITAL_SITE_URL."""
-    site = os.environ.get("VIODIGITAL_SITE_URL", "").strip().rstrip("/") or DEFAULT_SITE_URL
-    if not re.fullmatch(r"https?://[^\s/]+", site):
-        raise ValueError(f"VIODIGITAL_SITE_URL inválida (use https://dominio, sem caminho): {site!r}")
-    return site
+    """Origem canônica do site (sem barra final), configurável por VIODIGITAL_SITE_URL."""
+    raw = os.environ.get("VIODIGITAL_SITE_URL", "").strip()
+    return _normalize_origin(raw) if raw else DEFAULT_SITE_URL
+
+
+_DEFAULT_HOST = DEFAULT_SITE_URL.split("://", 1)[1]
+# Referência ao domínio padrão (com ou sem esquema), mas nunca dentro de outro host
+# (ex.: ``docs.vioweb.vercel.app`` ou ``vioweb.vercel.app.exemplo``).
+_DEFAULT_REF_RE = re.compile(rf"(?P<scheme>https?://)?(?<![\w.-]){re.escape(_DEFAULT_HOST)}(?![\w-]|\.\w)")
 
 
 def apply_site_url(text: str) -> str:
-    """Reescreve o domínio padrão pelo domínio configurado (no-op quando iguais)."""
+    """Reescreve as referências ao domínio padrão pelo domínio configurado (no-op quando iguais).
+
+    Uma única passada: o texto já substituído nunca é reprocessado, então um novo domínio
+    que contenha o padrão (ex.: ``docs.vioweb.vercel.app``) não é duplicado.
+    """
     site = get_site_url()
     if site == DEFAULT_SITE_URL:
         return text
-    default_host = DEFAULT_SITE_URL.split("://", 1)[1]
     site_host = site.split("://", 1)[1]
-    # URLs absolutas primeiro; depois o host puro que aparece em textos e badges.
-    return text.replace(DEFAULT_SITE_URL, site).replace(default_host, site_host)
+    return _DEFAULT_REF_RE.sub(lambda m: site if m.group("scheme") else site_host, text)
 
 
 def page_url(slug: str) -> str:

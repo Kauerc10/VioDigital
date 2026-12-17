@@ -2,7 +2,7 @@
 
 O QR Code é assinado com uma chave RSA descartável gerada na hora, que NÃO consta
 no repositório oficial de certificados. Por isso o VioDigital decodifica os campos,
-mas corretamente informa que a assinatura NÃO CONFERE. Nenhuma chave de teste é
+mas corretamente exibe "Assinatura Inválida / Não Autêntico". Nenhuma chave de teste é
 adicionada ao catálogo de confiança e nenhum dado real é usado.
 
 Uso (na raiz do repositório, com `pip install -e ".[dev]"`):
@@ -68,7 +68,7 @@ def build_sample() -> Image.Image:
     page.paste(qr_img, ((width - qr_img.width) // 2, 250))
     draw.text(
         (40, height - 50),
-        "O resultado esperado no VioDigital é: campos lidos, mas assinatura NÃO CONFERE.",
+        "Resultado esperado: campos lidos e selo 'Assinatura Inválida / Não Autêntico'.",
         fill=(90, 90, 90),
         font=_font(18),
     )

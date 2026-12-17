@@ -32,15 +32,18 @@ OFFICIAL_QA = (
 
 SITUACAO_VEICULO = (
     "A validação mostra restrições ou a situação atual do veículo?",
-    "Não. O QR Code prova que o documento foi emitido pelo órgão oficial e não foi alterado desde a emissão. "
-    "Restrições posteriores (como bloqueio judicial, alienação ou comunicação de venda) exigem consulta "
-    "às bases do DETRAN quando o ato exigir.",
+    "Não. A assinatura comprova que os dados contidos no QR Code foram emitidos pelo órgão oficial e não foram "
+    "alterados desde a emissão. Ela não atesta o PDF ou o papel apresentado: compare os campos extraídos com os "
+    "que aparecem no documento. Restrições posteriores (como bloqueio judicial, alienação ou comunicação de "
+    "venda) exigem consulta às bases do DETRAN quando o ato exigir.",
 )
 
 SITUACAO_GENERICA = (
     "A validação mostra se o documento continua válido hoje?",
-    "Ela comprova a autenticidade e a integridade do documento no momento da emissão. Mudanças posteriores, "
-    "como suspensão, baixa ou revogação, só constam no órgão emissor e precisam ser consultadas lá.",
+    "Ela comprova que os dados assinados no QR Code são autênticos e íntegros no momento da emissão, mas não "
+    "o documento inteiro: compare os campos extraídos com os que aparecem no PDF ou no papel apresentado. "
+    "Mudanças posteriores, como suspensão, baixa ou revogação, só constam no órgão emissor e precisam ser "
+    "consultadas lá.",
 )
 
 
@@ -143,7 +146,7 @@ SEO_DOC_PAGES: Dict[str, Dict[str, Any]] = {
         "faq_extra": [
             (
                 "Serve para escrituras e transferências de embarcações?",
-                "O VioDigital confere a autenticidade do TIE e da CHA e organiza os dados para conferência. A decisão "
+                "O VioDigital confere a assinatura do QR Code do TIE e da CHA e organiza os dados para comparação com o documento. A decisão "
                 "sobre o ato notarial continua sendo do cartório e pode exigir consulta à Capitania dos Portos.",
             ),
             SITUACAO_GENERICA,
@@ -219,7 +222,7 @@ SEO_DOC_PAGES: Dict[str, Dict[str, Any]] = {
         "faq_extra": [
             (
                 "O VioDigital avalia o conteúdo médico do atestado?",
-                "Não. Ele só comprova que o atestado foi emitido pelo sistema oficial e não foi modificado. Dúvidas "
+                "Não. Ele só comprova que os dados do QR Code foram emitidos pelo sistema oficial e não foram modificados. Dúvidas "
                 "sobre o conteúdo ou sobre o profissional que emitiu devem ser tratadas com o emissor.",
             ),
             SITUACAO_GENERICA,
@@ -238,7 +241,7 @@ SEO_DOC_PAGES: Dict[str, Dict[str, Any]] = {
         "faq_extra": [
             (
                 "Serve para conferir meia-entrada?",
-                "O VioDigital confere a autenticidade do documento estudantil digital. A regra de meia-entrada e a "
+                "O VioDigital confere a assinatura do QR Code do documento estudantil digital. A regra de meia-entrada e a "
                 "validade para cada estabelecimento seguem a política de quem concede o benefício.",
             ),
             SITUACAO_GENERICA,

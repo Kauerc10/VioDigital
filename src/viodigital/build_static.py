@@ -30,6 +30,7 @@ STATIC_DIR = WEB_DIR / "static"
 from viodigital.core.__meta__ import __version__
 from viodigital.core.registry import default_templates
 from viodigital.seo import (  # noqa: F401  (re-exportados para compatibilidade com testes e shims)
+    DEFAULT_SITE_URL,
     SEO_DOC_PAGES,
     apply_site_url,
     get_site_url,
@@ -497,7 +498,7 @@ def build(output_dir: Path | str = "dist") -> Path:
         (out / "404.html").write_text(file_404.read_text(encoding="utf-8"), encoding="utf-8")
 
     # 7. Domínio canônico configurável (VIODIGITAL_SITE_URL): reescreve URLs absolutas do site.
-    if get_site_url() != "https://vioweb.vercel.app":
+    if get_site_url() != DEFAULT_SITE_URL:
         for path in out.rglob("*"):
             if path.is_file() and path.suffix in {".html", ".txt", ".xml"} and "vendor" not in path.parts:
                 path.write_text(apply_site_url(path.read_text(encoding="utf-8")), encoding="utf-8")
