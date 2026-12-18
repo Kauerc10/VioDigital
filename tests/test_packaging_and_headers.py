@@ -252,13 +252,13 @@ def test_llms_txt_route_and_fallback(tmp_path: Path, monkeypatch: pytest.MonkeyP
 
 
 def test_readme_uses_canonical_domain():
-    """Garante ausência de domínios não adquiridos/legados e adoção de vioweb.vercel.app no README."""
+    """Garante ausência de domínios não adquiridos/legados e adoção do domínio próprio viodigital.org no README."""
     readme = (ROOT_DIR / "README.md").read_text(encoding="utf-8")
     assert "viodigital.com.br" not in readme
     assert "viodigital.vercel.app" not in readme
-    assert "https://vioweb.vercel.app" in readme
-    assert "https://vioweb.vercel.app/privacidade" in readme
-    assert "https://vioweb.vercel.app/apoiar" in readme
+    assert "https://viodigital.org" in readme
+    assert "https://viodigital.org/privacidade" in readme
+    assert "https://viodigital.org/apoiar" in readme
 
 
 def test_vioweb_compatibility_shims_and_clean_tree():

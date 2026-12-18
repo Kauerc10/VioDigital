@@ -8,13 +8,13 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f.svg)](LICENSE)
 [![Python: 3.12+](https://img.shields.io/badge/Python-3.12+-3776ab.svg)](https://www.python.org/)
 [![Release: v0.2.0](https://img.shields.io/badge/Release-v0.2.0-15803d.svg)](https://github.com/Kauerc10/VioDigital/releases)
-[![Site: vioweb.vercel.app](https://img.shields.io/badge/Site-vioweb.vercel.app-3b7a28.svg)](https://vioweb.vercel.app)
-[![Privacidade: 100% LGPD Offline](https://img.shields.io/badge/Privacidade-100%25_LGPD_Offline-1f6feb.svg)](docs/adr/0001-offline-cryptographic-validation.md)
+[![Site: viodigital.org](https://img.shields.io/badge/Site-viodigital.org-3b7a28.svg)](https://viodigital.org)
+[![Privacidade: sem upload](https://img.shields.io/badge/Privacidade-sem_upload_de_documentos-1f6feb.svg)](docs/adr/0001-offline-cryptographic-validation.md)
 
-**Acesse gratuitamente no navegador (sem instalação):** [**https://vioweb.vercel.app**](https://vioweb.vercel.app)
+**Acesse gratuitamente no navegador (sem instalação):** [**https://viodigital.org**](https://viodigital.org)
 
 > [!NOTE]
-> **Aviso Legal e Não-Afiliação Institucional:** O **VioDigital** é um software livre e independente desenvolvido para a comunidade. Não possui qualquer vínculo, afiliação, representação ou endosso por parte do Serpro, SENATRAN, DETRANs, ONR ou órgãos públicos emissores. "VIO" é marca registrada de seus respectivos titulares. Consulte nossa [Política de Privacidade e Conformidade LGPD](https://vioweb.vercel.app/privacidade).
+> **Aviso Legal e Não-Afiliação Institucional:** O **VioDigital** é um software livre e independente desenvolvido para a comunidade. Não possui qualquer vínculo, afiliação, representação ou endosso por parte do Serpro, SENATRAN, DETRANs, ONR ou órgãos públicos emissores. "VIO" é marca registrada de seus respectivos titulares. Consulte nossa [Política de Privacidade e Conformidade LGPD](https://viodigital.org/privacidade).
 
 ---
 
@@ -35,7 +35,7 @@ Na rotina diária de um **cartório de notas e registros**, escreventes e atende
 Apesar de todos esses documentos possuírem o **QR Code criptográfico oficial do Serpro/VIO** ou da **ICP-Brasil/ONR**, quem trabalha no computador enfrentava sempre o mesmo atrito:
 
 1. O aplicativo oficial **Vio** existe apenas para celular, obrigando colaboradores a usarem seus próprios smartphones pessoais no balcão e digitarem manualmente no sistema notarial todos os dados lidos na telinha.
-2. As alternativas existentes para computador ou web eram **fechadas e pagas** (cobrando mensalidades caras ou taxas por cada documento consultado), além de exigirem o envio de documentos sensíveis de clientes (CPF, placa, chassi, fotografia biométrica) para servidores de terceiros.
+2. Não havia uma opção **gratuita, aberta e que rodasse localmente** no computador: ferramentas que dependem de enviar o documento a um servidor expõem dados sensíveis de clientes (CPF, placa, chassi, fotografia biométrica) a terceiros.
 
 O **VioDigital** nasceu diretamente dessa necessidade real dentro do cartório: construir uma ferramenta **rápida, limpa, profissional, 100% gratuita e de código aberto**, onde o colaborador possa simplesmente **colar um print (`Ctrl+V`)**, **arrastar um PDF recebido no WhatsApp Web** ou **apontar o documento físico para a webcam do PC** e ter todos os dados validados criptograficamente em memória local e prontos para copiar em um clique.
 
@@ -63,13 +63,17 @@ O **VioDigital** nasceu diretamente dessa necessidade real dentro do cartório: 
 
 ### Opção 1 — Navegador / PWA (Zero Instalação)
 
-Acesse [**https://vioweb.vercel.app**](https://vioweb.vercel.app) diretamente em qualquer navegador moderno (Chrome, Edge, Firefox, Safari). Após o pré-carregamento inicial (~19 MB do runtime Pyodide/WASM), o Service Worker mantém tudo em cache local para operar **mesmo sem internet**.
+Acesse [**https://viodigital.org**](https://viodigital.org) diretamente em qualquer navegador moderno (Chrome, Edge, Firefox, Safari). Após o pré-carregamento inicial (~19 MB do runtime Pyodide/WASM), o Service Worker mantém tudo em cache local para operar **mesmo sem internet**.
+
+### Sem um CRLV-e à mão? Use o documento de teste
+
+Baixe o documento sintético em [`/documentos`](https://viodigital.org/documentos) (dados fictícios, gerado por `scripts/gerar_documento_teste.py`) e arraste para o validador. Os campos são lidos, mas o selo mostra **Assinatura Inválida / Não Autêntico**: o QR foi assinado com chave de teste descartável, e esse é o comportamento esperado.
 
 ### Opção 2 — Python (`pip` / Servidor Local / CLI / Biblioteca)
 
 Pré-requisito: **Python 3.12+**.
 
-**Só a CLI / biblioteca (direto do PyPI, sem clonar):**
+**Só a CLI / biblioteca (direto do PyPI, sem clonar; disponível depois da primeira publicação no PyPI, até lá use a instalação a partir do código-fonte abaixo):**
 
 ```bash
 pip install "viodigital[vision]"   # [vision] habilita leitura de PDF e imagens
@@ -123,13 +127,15 @@ Ideal para times de TI de cartórios, despachantes e ambientes corporativos com 
 ```bash
 git clone https://github.com/Kauerc10/VioDigital.git
 cd VioDigital
-docker compose up --build
+docker compose up --build        # em primeiro plano; use `-d` para rodar em segundo plano
 ```
+
+Por padrão a porta fica presa a `127.0.0.1` (a API não tem autenticação). Para expor na intranet, altere o mapeamento de portas e coloque um proxy com controle de acesso na frente.
 
 Ou usando a imagem publicada no GitHub Container Registry (GHCR):
 
 ```bash
-docker run -d -p 8000:8000 --name viodigital ghcr.io/kauerc10/viodigital:latest
+docker run -d -p 127.0.0.1:8000:8000 --name viodigital ghcr.io/kauerc10/viodigital:latest
 ```
 
 * O serviço responde em **`http://127.0.0.1:8000`** com verificação de saúde em **`GET /api/health`**.
@@ -153,7 +159,7 @@ O mesmo núcleo em Python (`viodigital.core`) é compartilhado entre o modo nave
 flowchart LR
   A["PDF / Imagem / Ctrl+V / Webcam"] --> B["PDF.js (300 DPI) + ZXing-C++ WASM"]
   B -->|"Bytes brutos do QR"| C["Web Worker: Pyodide + viodigital.core"]
-  C -->|"ECDSA / RSA / ES512"| D["Catálogo Local: 161 Templates + Chaves Públicas"]
+  C -->|"ECDSA / RSA / ES512"| D["Catálogo Local: +160 Templates + Chaves Públicas"]
   C -->|"BPG WASM (bpgdec8.js)"| E["Saída: Selo Autêntico + Foto 3x4 + Campos"]
 ```
 
@@ -166,9 +172,9 @@ flowchart LR
 
 ## Privacidade (LGPD) e Auditoria Zero-Network no Navegador
 
-No VioDigital público (**`vioweb.vercel.app`**), **nenhum documento, CPF, placa, chassi ou foto sai do seu computador**. Você pode auditar essa garantia técnica em 30 segundos:
+No VioDigital público (**`viodigital.org`**), **nenhum documento, CPF, placa, chassi ou foto sai do seu computador**. Você pode auditar essa garantia técnica em 30 segundos:
 
-1. Acesse [**https://vioweb.vercel.app**](https://vioweb.vercel.app) e aguarde o selo **`WASM LOCAL`** aparecer no cabeçalho.
+1. Acesse [**https://viodigital.org**](https://viodigital.org) e aguarde o selo **`WASM LOCAL`** aparecer no cabeçalho.
 2. Abra o **DevTools** do navegador (`F12`) → aba **Rede (`Network`)** → marque **Preservar registro (`Preserve log`)**.
 3. Opcionalmente, ative o modo **Offline** no DevTools ou desconecte a internet do computador.
 4. Cole um print (`Ctrl+V`) ou arraste um PDF/imagem: confirme na aba Rede que **nenhuma requisição HTTP externa** é disparada durante toda a leitura e verificação.
@@ -180,18 +186,18 @@ Content-Security-Policy: default-src 'self'; connect-src 'self'; script-src 'sel
 
 * **`connect-src 'self'`:** O navegador bloqueia ativamente qualquer tentativa de `fetch`, `XHR` ou `WebSocket` para domínios terceiros.
 * **Zero `'unsafe-eval'` e zero fontes externas:** Apenas `'wasm-unsafe-eval'` para execução WebAssembly; combinado com `Referrer-Policy: no-referrer` e `X-Frame-Options: DENY`.
-* Essa garantia é testada continuamente no CI por Playwright em [`tests/test_e2e_privacy.py`](tests/test_e2e_privacy.py). Veja mais em [Política de Privacidade e LGPD](https://vioweb.vercel.app/privacidade) e no [ADR 0003](docs/adr/0003-browser-wasm-pyodide-validation.md).
+* Essa garantia é testada continuamente no CI por Playwright em [`tests/test_e2e_privacy.py`](tests/test_e2e_privacy.py). Veja mais em [Política de Privacidade e LGPD](https://viodigital.org/privacidade) e no [ADR 0003](docs/adr/0003-browser-wasm-pyodide-validation.md).
 
 ---
 
-## Documentos Suportados (161 Templates Oficiais VIO + CIN)
+## Documentos Suportados (+160 Templates Oficiais VIO + CIN)
 
-O motor embarca o catálogo oficial de **161 templates do Serpro/VIO** (`templates.json`) e as chaves públicas da **Carteira de Identidade Nacional (CIN)**. Consulte também o [catálogo pesquisável online](https://vioweb.vercel.app/documentos):
+O motor embarca o catálogo de **+160 templates do Serpro/VIO** (`templates.json`) e as chaves públicas da **Carteira de Identidade Nacional (CIN)**. Consulte também o [catálogo pesquisável online](https://viodigital.org/documentos):
 
 | Categoria | Documentos Oficiais Suportados |
 | :--- | :--- |
 | **Trânsito e Veículos (SENATRAN / DETRAN / PRF)** | • **CRLV-e Digital** (Templates `10`, `12`, `62`, `70`)<br>• **CRV-e RENAVE** (Template `24`)<br>• **CNH Digital e Física** com Foto Biométrica BPG (Templates `2`, `4`, `83`)<br>• **ATPV-e — Autorização para Transferência de Propriedade** (Template `43`)<br>• **Placa Veicular Mercosul** (`11`, `17`), **Credencial de Estacionamento** (`95`, `162`), **Boletim de Acidente PRF** (`50`, `51`) e **Carteira de Instrutor** (`237`) |
-| **Identificação Civil Nacional** | • **CIN — Carteira de Identidade Nacional / Novo RG** (JWS `ES512` ICP-Brasil)<br>• **RG Digital Estadual** (`91`, `92`) e **DNI — Documento Nacional de Identidade** (`8`, `9`, `73`)<br>• **CPF Digital** (`25`) e **Identidade Estudantil MEC** (`23`, `236`) |
+| **Identificação Civil Nacional** | • **CIN — Carteira de Identidade Nacional / Novo RG** (JWS `ES512` ICP-Brasil)<br>• **RG Digital Estadual** (`91`, `92`) e **DNI — Documento Nacional de Identidade** (`8`, `9`, `73`)<br>• **CPF Digital** (`25`) e **Identidade Estudantil MEC** (`23`) e **Identificação de Estudante CRA-PE** (`236`) |
 | **Marinha do Brasil / Náutica (DPC)** | • **TIE — Título de Inscrição de Embarcação PF e PJ** (Templates `116`, `118`)<br>• **CHA — Carteira de Habilitação de Amador e Motonauta** (`97`, `104`, `110`)<br>• **Certificados Marítimos DPC** (`141`, `151`, `167`) |
 | **Exército, Armas (SFPC) e Segurança Pública** | • **CRAF — Certificado de Registro de Arma de Fogo** (`52`) e **Guia de Tráfego** (`53`)<br>• **Identidades Militares e Policiais** (Exército `108`, FAB `79`, Bombeiros `102`/`122`, PM `107`, Polícia Legislativa `128`/`129`, GCM `183`/`191`) |
 | **Conselhos Profissionais e Identidades Funcionais** | • **CREA** (PR, RS, RN, SE, CE, TO, AL), **CRA** (SC, SP, RS, PR, ES, BA), **CREF**, **CREFITO**, **CFN**, **CONFERP**<br>• **Magistrados, Ministério Público e Defensoria Pública** (MPRS, MPPE, MPMG, MPTO, DPE-RS, DPE-AC, DPE-MA, DP-AM, TJAP, Senado) |
@@ -204,7 +210,7 @@ O motor embarca o catálogo oficial de **161 templates do Serpro/VIO** (`templat
 Ao utilizar o **VioDigital** em balcão de cartório ou conferência corporativa, é indispensável observar a separação jurídica e técnica descrita em [`CONTEXT.md`](CONTEXT.md):
 
 1. **Autenticidade do Documento (Garantida pelo VioDigital):**
-   * Comprova matematicamente que o PDF, imagem ou impresso foi legitimamente emitido e assinado pelo SERPRO/SENATRAN/ONR e que seus dados textuais e fotografia biométrica não sofreram adulteração desde a emissão.
+   * Comprova matematicamente que os **dados contidos no QR Code** (campos e, quando houver, a fotografia) foram assinados por uma chave oficial e não foram alterados desde a emissão. A assinatura **não cobre o restante do PDF ou do papel**: confira também se os campos extraídos batem com o documento apresentado.
 2. **Situação Cadastral em Tempo Real (Exige Consulta DETRAN / RENAVAM):**
    * O QR Code reflete o estado do veículo ou habilitação **no instante da emissão**. Restrições supervenientes (bloqueio Renajud, nova alienação fiduciária, comunicação de venda ou suspensão de CNH posteriores) não constam no QR Code e continuam exigindo consulta online às bases oficiais quando requerido pelo ato notarial.
 
@@ -287,7 +293,7 @@ Se esta ferramenta economiza tempo e dinheiro no seu dia a dia, considere apoiar
 ```
 </details>
 
-Ou acesse a [página de apoio no VioDigital](https://vioweb.vercel.app/apoiar).
+Ou acesse a [página de apoio no VioDigital](https://viodigital.org/apoiar).
 
 ---
 

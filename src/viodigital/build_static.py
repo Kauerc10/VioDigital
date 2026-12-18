@@ -133,7 +133,7 @@ def generate_llms_txt() -> str:
         f"- Site: {get_site_url()}/\n"
         "- Documentos: https://vioweb.vercel.app/documentos\n"
         "- Privacidade (LGPD): https://vioweb.vercel.app/privacidade\n"
-        "- API REST B2B: https://vioweb.vercel.app/api-comercial\n"
+        "- API REST self-hosted (Docker/pip): https://vioweb.vercel.app/api-comercial\n"
         "- Repositório: https://github.com/Kauerc10/VioDigital\n"
     )
 

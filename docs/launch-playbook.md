@@ -67,7 +67,7 @@ Decidi resolver isso com software livre (Licença MIT): o **VioDigital** ([https
 
 ### Como funciona por baixo dos panos (0 dados enviados ao servidor)
 
-O desafio técnico era não manter dois motores divergentes (um em Python e outro em JavaScript) para os **161 templates oficiais VIO** e desempacotadores binários (`6-bit`, `7-bit`, `BasE91`, envelopes v2/v4/v5/v6 e tokens JWS ES512 da CIN).
+O desafio técnico era não manter dois motores divergentes (um em Python e outro em JavaScript) para os **+160 templates oficiais VIO** e desempacotadores binários (`6-bit`, `7-bit`, `BasE91`, envelopes v2/v4/v5/v6 e tokens JWS ES512 da CIN).
 
 A solução foi rodar o **mesmo motor Python (`viodigital.core`)** direto no navegador via **WebAssembly**:
 
@@ -117,7 +117,7 @@ Qualquer feedback de UX, segurança ou PR em handlers de novos templates (Marinh
 Compartilhando o **VioDigital** ([GitHub](https://github.com/Kauerc10/VioDigital) | [App Web](https://vioweb.vercel.app)), um projeto aberto sob licença MIT que nasceu dentro de um cartório para substituir a digitação manual e ferramentas pagas de validação de QR Code de **CRLV-e, CNH, ATPV-e e CIN (Novo RG)**.
 
 Alguns aprendizados legais da construção:
-- **Por que Pyodide/WASM em vez de reescrever em JS:** os envelopes VIO têm 4 versões binárias (`v2`, `v4`, `v5`, `v6`), compactação em `6-bit`, `7-bit` e `BasE91`, além de 161 templates oficiais e JWS `ES512` da CIN. Compilar a wheel Python pura e rodar dentro de um Web Worker garantiu 1 único motor testado por `pytest` rodando igual no navegador, na CLI e no Docker.
+- **Por que Pyodide/WASM em vez de reescrever em JS:** os envelopes VIO têm 4 versões binárias (`v2`, `v4`, `v5`, `v6`), compactação em `6-bit`, `7-bit` e `BasE91`, além de +160 templates oficiais e JWS `ES512` da CIN. Compilar a wheel Python pura e rodar dentro de um Web Worker garantiu 1 único motor testado por `pytest` rodando igual no navegador, na CLI e no Docker.
 - **Foto biométrica BPG:** o Serpro comprime a foto 3x4 da CNH em *Better Portable Graphics* (BPG) sem o cabeçalho mágico — reinserimos o header em memória e decodificamos direto em `<canvas>` via `bpgdec8.js` (WASM).
 - **Privacidade verificável:** teste E2E com Playwright valida que o CSP `connect-src 'self'` bloqueia qualquer chamada externa.
 
@@ -125,7 +125,7 @@ Feedbacks da comunidade são super bem-vindos!
 ```
 
 #### `r/pythonbrasil` (Foco: Python no navegador, CLI, FastAPI e empacotamento)
-* **Título:** `VioDigital: rodando um motor criptográfico Python (cryptography + 161 parsers binários) no navegador com Pyodide, CLI e FastAPI`
+* **Título:** `VioDigital: rodando um motor criptográfico Python (cryptography + +160 parsers binários) no navegador com Pyodide, CLI e FastAPI`
 * **Texto:**
 ```markdown
 Fala pessoal! Quero mostrar como estruturamos o **VioDigital** ([Kauerc10/VioDigital](https://github.com/Kauerc10/VioDigital)) para rodar o mesmo pacote Python 3.12+ em três ambientes sem duplicar código:
@@ -159,7 +159,7 @@ Every one of those documents includes a high-density cryptographic QR Code signe
 
 VioDigital shares a single Python 3.12 core (`viodigital.core`) across three modes:
 
-1. **Static Browser / PWA (`https://vioweb.vercel.app`):** PDFs are rasterized locally via PDF.js at 300 DPI (or pasted via Ctrl+V / read from a webcam), decoded into raw bytes by ZXing-C++ WASM inside a Web Worker, and cryptographically verified in-memory by Pyodide running Python's `cryptography` wasm32 wheel against 161 bundled government templates and public keys. Embedded CNH biometric portraits (stored as headerless BPG images) are decoded directly to Canvas via `bpgdec8.js` (libbpg in WASM).
+1. **Static Browser / PWA (`https://vioweb.vercel.app`):** PDFs are rasterized locally via PDF.js at 300 DPI (or pasted via Ctrl+V / read from a webcam), decoded into raw bytes by ZXing-C++ WASM inside a Web Worker, and cryptographically verified in-memory by Pyodide running Python's `cryptography` wasm32 wheel against +160 bundled government templates and public keys. Embedded CNH biometric portraits (stored as headerless BPG images) are decoded directly to Canvas via `bpgdec8.js` (libbpg in WASM).
 2. **Privacy Enforcement:** The static app ships with `Content-Security-Policy: connect-src 'self'` (no `unsafe-eval`, only `wasm-unsafe-eval`) and `Referrer-Policy: no-referrer`, verified by a Playwright E2E test that asserts zero external requests and blocked outbound `fetch()`. You can open DevTools Network, go offline, and validate documents normally.
 3. **Self-Hosted / CLI (`docker compose up --build` or `pip`):** FastAPI + PyMuPDF + zxing-cpp + OpenCV for air-gapped office intranets or batch JSON/photo extraction.
 
@@ -178,7 +178,7 @@ The initial cryptographic parsing core builds on Helvio Junior's MIT-licensed `d
 * **Title:** `VioDigital – Self-hostable, air-gapped cryptographic verifier for Brazilian government QR documents (Docker / FastAPI / Pyodide WASM)`
 * **Body:**
 ```markdown
-**VioDigital** ([GitHub](https://github.com/Kauerc10/VioDigital) | [Live Static Demo](https://vioweb.vercel.app)) is an MIT-licensed, offline-first cryptographic verifier and decoder for Brazilian government QR-coded documents (vehicle registrations CRLV-e/ATPV-e, CNH driver's licenses with biometric portraits, CIN national IDs, and 161 official Serpro/VIO templates).
+**VioDigital** ([GitHub](https://github.com/Kauerc10/VioDigital) | [Live Static Demo](https://vioweb.vercel.app)) is an MIT-licensed, offline-first cryptographic verifier and decoder for Brazilian government QR-coded documents (vehicle registrations CRLV-e/ATPV-e, CNH driver's licenses with biometric portraits, CIN national IDs, and +160 official Serpro/VIO templates).
 
 ### Why self-host it?
 Notary offices, legal teams, and dispatchers deal with sensitive citizen PII every day. Closed-source SaaS tools charge per document and upload PDFs to third-party servers. VioDigital runs entirely inside your local intranet with zero outbound network calls.
@@ -216,7 +216,7 @@ All demo screenshots/GIFs in the repo use synthetic test fixtures only. Happy to
 ```
 
 #### `r/Python`
-* **Title:** `Sharing one pure-Python 3.12 core across CLI, FastAPI, and in-browser Pyodide WASM (cryptography + 161 binary document parsers)`
+* **Title:** `Sharing one pure-Python 3.12 core across CLI, FastAPI, and in-browser Pyodide WASM (cryptography + +160 binary document parsers)`
 * **Body:**
 ```markdown
 We built **VioDigital** ([GitHub](https://github.com/Kauerc10/VioDigital)) to decode and cryptographically verify Brazilian government QR-coded documents (Serpro/VIO binary envelopes v2/v4/v5/v6 using 6-bit, 7-bit, and BasE91 packing + ECDSA/RSA signatures, plus ICP-Brasil ES512 compact JWS for the new national ID).
@@ -235,7 +235,7 @@ Would love feedback on the packaging/wheel-invalidation pattern and typed `Docum
 ```markdown
 I wanted to share a production WebAssembly pipeline we built for **VioDigital** ([GitHub](https://github.com/Kauerc10/VioDigital) | [Live App](https://vioweb.vercel.app)), an offline verifier for Brazilian government QR documents.
 
-Instead of porting 161 binary document schemas and 6-bit/7-bit/BasE91 unpackers from Python to JS, we chained four WASM/JS components cleanly:
+Instead of porting +160 binary document schemas and 6-bit/7-bit/BasE91 unpackers from Python to JS, we chained four WASM/JS components cleanly:
 1. **PDF.js** rasterizes multi-page PDFs locally at 300 DPI.
 2. **ZXing-C++ (`zxing_reader.wasm`)** extracts raw binary payloads from high-density QR codes inside a dedicated Web Worker (with custom sharpness/burst/upscale fallbacks for webcam frames).
 3. **Pyodide + `cryptography` (`wasm32`)** installs our pure-Python `viodigital.core` wheel in memory and validates ECDSA/RSA/ES512 signatures against bundled public certificates.
@@ -305,9 +305,9 @@ We built **[VioDigital](https://github.com/Kauerc10/VioDigital)** (MIT License, 
 The Python engine (`viodigital.core`, originally built atop `@helviojunior`'s MIT-licensed `digital-document-checker`) already handled:
 * Four VIO binary envelope versions (`v2`, `v4`, `v5`, `v6`) with `6-bit`, `7-bit`, and `BasE91` text packing;
 * `ECDSA P-256`, `RSA`, and `ES512` JWS signature verification via `cryptography`;
-* **161 official document templates** plus CIN public keys.
+* **+160 official document templates** plus CIN public keys.
 
-Porting bit-level unpackers and 161 schemas to JS would create two diverging codebases. Instead, we run **one Python core** everywhere — CLI, self-hosted FastAPI/Docker, and browser WASM.
+Porting bit-level unpackers and +160 schemas to JS would create two diverging codebases. Instead, we run **one Python core** everywhere — CLI, self-hosted FastAPI/Docker, and browser WASM.
 
 ## The Browser Multi-WASM Pipeline
 
@@ -315,7 +315,7 @@ Porting bit-level unpackers and 161 schemas to JS would create two diverging cod
 flowchart LR
   A["PDF / Image / Ctrl+V / Webcam"] --> B["PDF.js (300 DPI) + ZXing-C++ WASM"]
   B -->|"Raw QR bytes"| C["Web Worker: Pyodide + viodigital.core"]
-  C -->|"ECDSA / RSA / ES512"| D["Local Catalog: 161 Templates + Public Keys"]
+  C -->|"ECDSA / RSA / ES512"| D["Local Catalog: +160 Templates + Public Keys"]
   C -->|"BPG WASM (bpgdec8.js)"| E["Output: Authentic Seal + 3x4 Photo + Fields"]
 ```
 
@@ -380,7 +380,7 @@ docker compose up --build
 | :--- | :--- | :--- | :--- |
 | [`felipefialho/awesome-made-by-brazilians`](https://github.com/felipefialho/awesome-made-by-brazilians) | `Python` ou `Web` / `Segurança & Privacidade` | Projeto criado por brasileiro(s), ativo, README claro, licença open source, ordem alfabética na categoria. | `- [VioDigital](https://github.com/Kauerc10/VioDigital) - Verificador criptográfico offline (Python + Pyodide WASM) de documentos oficiais brasileiros (CRLV-e, CNH, ATPV-e, CIN e +160 templates Serpro/VIO).` |
 | [`backend-br/opensource-br`](https://github.com/backend-br/opensource-br) | `Python` / `Ferramentas` | Projetos open source brasileiros com documentação clara e código público ativo; respeitar formato da tabela/lista do repo. | `- [VioDigital](https://github.com/Kauerc10/VioDigital) - Decodificador e validador criptográfico offline de QR Codes oficiais brasileiros (Serpro/VIO e CIN) em Python, CLI, FastAPI e WebAssembly.` |
-| [`vinicius73/awesome-brasil`](https://github.com/vinicius73/awesome-brasil) | `Ferramentas` / `Python` / `Dados Públicos & Gov` | Projetos open source brasileiros úteis para a comunidade/dev; checar seção e ordem alfabética no `README.md`. | `- [VioDigital](https://github.com/Kauerc10/VioDigital) - Leitor e validador criptográfico 100% offline de CRLV-e, CNH, ATPV-e, CIN e 161 templates VIO via navegador (WASM) ou CLI/Docker.` |
+| [`vinicius73/awesome-brasil`](https://github.com/vinicius73/awesome-brasil) | `Ferramentas` / `Python` / `Dados Públicos & Gov` | Projetos open source brasileiros úteis para a comunidade/dev; checar seção e ordem alfabética no `README.md`. | `- [VioDigital](https://github.com/Kauerc10/VioDigital) - Leitor e validador criptográfico 100% offline de CRLV-e, CNH, ATPV-e, CIN e +160 templates VIO via navegador (WASM) ou CLI/Docker.` |
 | [`awesome-selfhosted/awesome-selfhosted`](https://github.com/awesome-selfhosted/awesome-selfhosted) | `Document Management` ou `Misc / Utilities` | **Exigências estritas:** licença OSI aprovada (`MIT`), repositório público ativo, **deploy documentado em Docker/self-host** (`Dockerfile`/`docker-compose.yml` prontos), sem dependência obrigatória de SaaS externo, descrição em inglês neutra (sem marketing), formato padronizado com demo/source/license/stack. | `- [VioDigital](https://vioweb.vercel.app) - Offline cryptographic verifier and decoder for Brazilian government QR-coded documents running locally via Docker/FastAPI or browser WASM. ([Source Code](https://github.com/Kauerc10/VioDigital)) \`MIT\` \`Python/Docker\`` |
 | [`uhub/awesome-python`](https://github.com/uhub/awesome-python) | `Cryptography` / `Document Processing` / `WebAssembly` | Descrição concisa em inglês em ordem alfabética, pacote Python instalável (`pyproject.toml`), testes e licença OSI (`MIT`). | `* [VioDigital](https://github.com/Kauerc10/VioDigital) - Offline cryptographic verifier and binary parser for Brazilian official QR documents (Serpro/VIO & CIN) running in CLI, FastAPI, and Pyodide WASM.` |
 
@@ -404,7 +404,7 @@ Adiciona o **[VioDigital](https://github.com/Kauerc10/VioDigital)** à lista:
 ```markdown
 **Title:** Add VioDigital
 
-Adds **[VioDigital](https://github.com/Kauerc10/VioDigital)**, an MIT-licensed offline cryptographic verifier and decoder for Brazilian government QR-coded documents (CRLV-e, CNH, ATPV-e, CIN, and 161 Serpro/VIO templates).
+Adds **[VioDigital](https://github.com/Kauerc10/VioDigital)**, an MIT-licensed offline cryptographic verifier and decoder for Brazilian government QR-coded documents (CRLV-e, CNH, ATPV-e, CIN, and +160 Serpro/VIO templates).
 
 - **Self-hosting & Runtime:** Ships with multi-stage `Dockerfile` and `docker-compose.yml` (non-root container, `/api/health`, zero outbound network calls), Python 3.12+ CLI/library, and a static Pyodide WebAssembly browser mode enforced by `Content-Security-Policy: connect-src 'self'`.
 - **Checklist:**

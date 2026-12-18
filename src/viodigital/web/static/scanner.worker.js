@@ -158,9 +158,9 @@ async function initEngine() {
 
       // 4. VioDigital Wheel
       if (isWarmed) {
-        postStatus('loading_viodigital', 92, 'Restaurando esquemas oficiais e 161 templates da memória...', '⚡ CACHE 3/3');
+        postStatus('loading_viodigital', 92, 'Restaurando esquemas oficiais e +160 templates da memória...', '⚡ CACHE 3/3');
       } else {
-        postStatus('loading_viodigital', 90, 'Motor VioDigital e base de 161 templates...', '4/4');
+        postStatus('loading_viodigital', 90, 'Motor VioDigital e base de +160 templates...', '4/4');
       }
       let wheelUrl = resolveAssetUrl('wheels/viodigital-0.2.0-py3-none-any.whl');
       let wheelResp = await fetch(wheelUrl, { cache: 'no-cache' });
