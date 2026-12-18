@@ -4,7 +4,9 @@ services:
     image: ghcr.io/kauerc10/viodigital:latest
     container_name: viodigital
     ports:
-      - "8000:8000"
+      # Só na máquina local: a API não tem autenticação. Para expor na intranet,
+      # troque por "0.0.0.0:8000:8000" e coloque um proxy com controle de acesso na frente.
+      - "127.0.0.1:8000:8000"
     security_opt:
       - "no-new-privileges:true"
     restart: unless-stopped

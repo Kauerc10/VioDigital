@@ -49,7 +49,7 @@
 
       <nav class="header-nav">
         <a href="/" class="nav-link-btn">VALIDAR DOCUMENTO</a>
-        <a href="/documentos" class="nav-link-btn">DOCUMENTOS (161)</a>
+        <a href="/documentos" class="nav-link-btn">DOCUMENTOS (+160)</a>
         <a href="/api-comercial" class="nav-link-btn active">API E INTEGRAÇÃO</a>
         <a href="/apoiar" class="nav-link-btn nav-link-highlight">APOIAR PROJETO</a>
         <a href="https://github.com/Kauerc10/VioDigital" target="_blank" rel="noopener noreferrer" class="nav-github-link" title="Projeto Open Source no GitHub">
@@ -86,7 +86,7 @@
             <h3>Como usar</h3>
             <ul>
               <li><strong>Navegador (balcão):</strong> gratuito, em <code>viodigital.org</code>, sem instalar nada.</li>
-              <li><strong>Pacote Python (PyPI):</strong> <code>pip install "viodigital[vision]"</code> e uso por linha de comando ou como biblioteca.</li>
+              <li><strong>Python, a partir do repositório:</strong> clone e rode <code>pip install ".[server,vision]"</code> para subir a API, ou use como biblioteca. A publicação no PyPI ainda está pendente.</li>
               <li><strong>Container self-hosted:</strong> disponível hoje. Suba a API REST no Docker dentro da sua rede, sem tráfego externo. O site público não expõe este endpoint.</li>
               <li><strong>Serviço gerenciado ou suporte à implantação:</strong> não existe hoje. Somente sob consulta, se houver necessidade real: abra uma solicitação no GitHub descrevendo o caso.</li>
             </ul>
@@ -94,11 +94,14 @@
         </div>
 
         <h3 style="margin: 1.75rem 0 0.65rem; font-size: 1rem; color: var(--text-main);">Exemplo de Requisição e Resposta JSON (<code>POST /api/documents/verify</code>)</h3>
-        <pre class="api-code-sample"># 1) Suba a API na sua infraestrutura (a partir do repositório)
+        <pre class="api-code-sample"># 1) Suba a API em segundo plano (a porta fica presa a 127.0.0.1)
 git clone https://github.com/Kauerc10/VioDigital.git && cd VioDigital
-docker compose up --build
+docker compose up --build -d
 
-# 2) Envie o documento
+# 2) Confirme que subiu (deve responder com status ok; se falhar, aguarde alguns segundos)
+curl http://127.0.0.1:8000/api/health
+
+# 3) Envie o documento
 curl -X POST http://127.0.0.1:8000/api/documents/verify \
   -F "file=@crlv-digital.pdf"
 
@@ -139,7 +142,7 @@ curl -X POST http://127.0.0.1:8000/api/documents/verify \
       <p>
         VioDigital — Conferência Criptográfica de Documentos Oficiais em conformidade com a LGPD (Lei nº 13.709/2018) ·
         <a href="/">Validador</a> ·
-        <a href="/documentos">161 Documentos</a> ·
+        <a href="/documentos">+160 Documentos</a> ·
         <a href="/privacidade">Privacidade (LGPD)</a> ·
         <a href="/api-comercial">API e Integração</a> ·
         <a href="/apoiar">Apoiar com PIX</a> ·

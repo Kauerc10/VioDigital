@@ -69,7 +69,7 @@ Acesse [**https://vioweb.vercel.app**](https://vioweb.vercel.app) diretamente em
 
 Pré-requisito: **Python 3.12+**.
 
-**Só a CLI / biblioteca (direto do PyPI, sem clonar):**
+**Só a CLI / biblioteca (direto do PyPI, sem clonar; disponível depois da primeira publicação no PyPI, até lá use a instalação a partir do código-fonte abaixo):**
 
 ```bash
 pip install "viodigital[vision]"   # [vision] habilita leitura de PDF e imagens
@@ -123,13 +123,15 @@ Ideal para times de TI de cartórios, despachantes e ambientes corporativos com 
 ```bash
 git clone https://github.com/Kauerc10/VioDigital.git
 cd VioDigital
-docker compose up --build
+docker compose up --build        # em primeiro plano; use `-d` para rodar em segundo plano
 ```
+
+Por padrão a porta fica presa a `127.0.0.1` (a API não tem autenticação). Para expor na intranet, altere o mapeamento de portas e coloque um proxy com controle de acesso na frente.
 
 Ou usando a imagem publicada no GitHub Container Registry (GHCR):
 
 ```bash
-docker run -d -p 8000:8000 --name viodigital ghcr.io/kauerc10/viodigital:latest
+docker run -d -p 127.0.0.1:8000:8000 --name viodigital ghcr.io/kauerc10/viodigital:latest
 ```
 
 * O serviço responde em **`http://127.0.0.1:8000`** com verificação de saúde em **`GET /api/health`**.
@@ -153,7 +155,7 @@ O mesmo núcleo em Python (`viodigital.core`) é compartilhado entre o modo nave
 flowchart LR
   A["PDF / Imagem / Ctrl+V / Webcam"] --> B["PDF.js (300 DPI) + ZXing-C++ WASM"]
   B -->|"Bytes brutos do QR"| C["Web Worker: Pyodide + viodigital.core"]
-  C -->|"ECDSA / RSA / ES512"| D["Catálogo Local: 161 Templates + Chaves Públicas"]
+  C -->|"ECDSA / RSA / ES512"| D["Catálogo Local: +160 Templates + Chaves Públicas"]
   C -->|"BPG WASM (bpgdec8.js)"| E["Saída: Selo Autêntico + Foto 3x4 + Campos"]
 ```
 
@@ -184,9 +186,9 @@ Content-Security-Policy: default-src 'self'; connect-src 'self'; script-src 'sel
 
 ---
 
-## Documentos Suportados (161 Templates Oficiais VIO + CIN)
+## Documentos Suportados (+160 Templates Oficiais VIO + CIN)
 
-O motor embarca o catálogo oficial de **161 templates do Serpro/VIO** (`templates.json`) e as chaves públicas da **Carteira de Identidade Nacional (CIN)**. Consulte também o [catálogo pesquisável online](https://vioweb.vercel.app/documentos):
+O motor embarca o catálogo oficial de **+160 templates do Serpro/VIO** (`templates.json`) e as chaves públicas da **Carteira de Identidade Nacional (CIN)**. Consulte também o [catálogo pesquisável online](https://vioweb.vercel.app/documentos):
 
 | Categoria | Documentos Oficiais Suportados |
 | :--- | :--- |

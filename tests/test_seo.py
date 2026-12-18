@@ -333,3 +333,12 @@ def test_pages_do_not_claim_certification_or_unverifiable_comparisons():
         assert "rigorosamente à Lei Geral" not in text, page
         assert "mensalidades caras" not in text, page
         assert "vioweb.vercel.app)" not in text, page
+
+
+def test_api_page_install_and_docker_example_are_runnable_today():
+    page = (WEB_DIR / "api.html").read_text(encoding="utf-8")
+    assert 'pip install "viodigital[vision]"' not in page  # PyPI ainda não publicado
+    assert 'pip install ".[server,vision]"' in page
+    assert "docker compose up --build -d" in page and "/api/health" in page
+    compose = (Path(__file__).resolve().parent.parent / "docker-compose.yml").read_text(encoding="utf-8")
+    assert '"127.0.0.1:8000:8000"' in compose

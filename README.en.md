@@ -153,7 +153,7 @@ A single Python core (`viodigital.core`) powers both the browser WebAssembly run
 flowchart LR
   A["PDF / Image / Ctrl+V / Webcam"] --> B["PDF.js (300 DPI) + ZXing-C++ WASM"]
   B -->|"Raw QR bytes"| C["Web Worker: Pyodide + viodigital.core"]
-  C -->|"ECDSA / RSA / ES512"| D["Local Catalog: 161 Templates + Public Keys"]
+  C -->|"ECDSA / RSA / ES512"| D["Local Catalog: +160 Templates + Public Keys"]
   C -->|"BPG WASM (bpgdec8.js)"| E["Output: Authentic Seal + 3x4 Photo + Fields"]
 ```
 
@@ -184,9 +184,9 @@ Content-Security-Policy: default-src 'self'; connect-src 'self'; script-src 'sel
 
 ---
 
-## Supported Documents (161 Official VIO Templates + CIN)
+## Supported Documents (+160 Official VIO Templates + CIN)
 
-The engine bundles the official **161 Serpro/VIO templates** (`templates.json`) plus the public keys for Brazil's **National Identity Card (CIN)**. Browse the [online searchable catalog](https://vioweb.vercel.app/documentos):
+The engine bundles the official **+160 Serpro/VIO templates** (`templates.json`) plus the public keys for Brazil's **National Identity Card (CIN)**. Browse the [online searchable catalog](https://vioweb.vercel.app/documentos):
 
 | Category | Supported Official Documents |
 | :--- | :--- |

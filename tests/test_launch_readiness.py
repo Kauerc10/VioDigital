@@ -26,7 +26,7 @@ REQUIRED_README_MARKERS: Final[tuple[str, ...]] = (
     "Zero-Network",
     "DevTools",
     "connect-src 'self'",
-    "161",
+    "+160",
     "docker compose",
     "python -m viodigital",
     "DETRAN",
