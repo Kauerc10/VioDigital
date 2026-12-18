@@ -324,3 +324,12 @@ def test_header_badge_does_not_suggest_affiliation_with_serpro_or_senatran():
         html_text = (WEB_DIR / f"{page}.html").read_text(encoding="utf-8")
         assert '<span class="brand-tag">GRATUITO · MIT</span>' in html_text, page
         assert "SERPRO / SENATRAN</span>" not in html_text, page
+
+
+def test_pages_do_not_claim_certification_or_unverifiable_comparisons():
+    for page in ("index", "documentos", "apoiar", "privacidade"):
+        text = (WEB_DIR / f"{page}.html").read_text(encoding="utf-8")
+        assert "CNJ Compliant" not in text, page
+        assert "rigorosamente à Lei Geral" not in text, page
+        assert "mensalidades caras" not in text, page
+        assert "vioweb.vercel.app)" not in text, page
