@@ -334,7 +334,7 @@ def test_api_dedicated_pages_and_seo_routes():
 
     api_page = client.get("/api-comercial")
     assert api_page.status_code == 200
-    assert "API VioDigital" in api_page.text
+    assert "API Self-Hosted do VioDigital" in api_page.text
 
     for slug, expected in [
         ("crlv", "CRLV-e Digital"),

@@ -313,6 +313,10 @@ def test_api_page_only_promises_what_exists():
     assert 'href="/docs"' not in page
     # sem chave de API nem rate-limit implementados no código
     assert "chave de API dedicada" not in page and "rate-limit corporativo" not in page
+    # posicionamento: integração self-hosted; serviço gerenciado só sob consulta
+    assert "<h1>Integração e API Self-Hosted do VioDigital</h1>" in page
+    assert "API Cloud Gerenciada" not in page and "Parceria B2B" not in page.title()
+    assert "não existe hoje" in page and "sob consulta" in page.lower()
 
 
 def test_header_badge_does_not_suggest_affiliation_with_serpro_or_senatran():

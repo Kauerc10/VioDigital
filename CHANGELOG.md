@@ -20,6 +20,7 @@ e este projeto adere ao [Versionamento Semântico (SemVer)](https://semver.org/l
 - FAQ das landing pages e JSON-LD deixam de afirmar que o documento inteiro é verificado: a assinatura cobre os dados do QR Code, e o usuário deve comparar os campos extraídos com o documento apresentado.
 - `VIODIGITAL_SITE_URL` agora exige uma origem HTTP(S) válida (sem credenciais, caminho, query ou fragmento; barra final opcional) e a troca de domínio ocorre em uma única passada, sem duplicar subdomínios como `docs.vioweb.vercel.app`.
 - Instrução do documento de teste usa o texto real do selo ("Assinatura Inválida / Não Autêntico").
+- Página `/api-comercial` reposicionada como "Integração e API Self-Hosted" (Docker/pip); serviço gerenciado consta apenas como "sob consulta", sem promessa de nuvem, chave ou cobrança. A URL foi mantida para não quebrar links, sitemap e cache.
 - Página `/api-comercial` deixa de prometer o que não existe: o exemplo `curl` aponta para a API local (Docker), o botão do Swagger (que dava 404 no site estático) virou link para o README, e a "API Cloud Gerenciada com chave e rate-limit" passou a constar como inexistente, com convite a abrir uma solicitação.
 - Selo "SERPRO / SENATRAN" no cabeçalho, que sugeria vínculo oficial, trocado por "GRATUITO · MIT".
 
