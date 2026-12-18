@@ -9,7 +9,7 @@
 [![Python: 3.12+](https://img.shields.io/badge/Python-3.12+-3776ab.svg)](https://www.python.org/)
 [![Release: v0.2.0](https://img.shields.io/badge/Release-v0.2.0-15803d.svg)](https://github.com/Kauerc10/VioDigital/releases)
 [![Site: viodigital.org](https://img.shields.io/badge/Site-viodigital.org-3b7a28.svg)](https://viodigital.org)
-[![Privacy: no upload](https://img.shields.io/badge/Privacy-no_document_upload-1f6feb.svg)](docs/adr/0001-offline-cryptographic-validation.md)
+[![Privacy: 100% LGPD Offline](https://img.shields.io/badge/Privacy-100%25_LGPD_Offline-1f6feb.svg)](docs/adr/0001-offline-cryptographic-validation.md)
 
 **Try it live in your browser (zero install):** [**https://viodigital.org**](https://viodigital.org)
 
@@ -35,7 +35,7 @@ In Brazilian notary and registry offices (*cartórios*), clerks verify dozens of
 Even though every one of these documents carries an official cryptographic QR Code issued by **Serpro/VIO** or **ICP-Brasil/ONR**, desktop workers faced two constant roadblocks:
 
 1. The official government **Vio** app is mobile-only, forcing clerks to pull out their personal smartphones at the counter and manually retype fields from a tiny screen into desktop notarial software.
-2. There was no **free, open, locally-running** option for the desktop: tools that depend on uploading the document to a server expose sensitive citizen PII (tax IDs, vehicle plates, chassis numbers, biometric photos) to third parties.
+2. Existing web or desktop alternatives were **closed-source and paid** (charging monthly subscriptions or per-document fees) while uploading sensitive citizen PII (tax IDs, vehicle plates, chassis numbers, biometric photos) to third-party servers.
 
 **VioDigital** was born directly inside a notary office to solve that daily friction with a **fast, clean, 100% free, open-source, desktop-first** tool: paste a screenshot (`Ctrl+V`), drag and drop a PDF from WhatsApp Web, or point a physical document at a PC webcam — and get cryptographically verified fields ready to copy in one click, strictly in local browser memory.
 
@@ -190,7 +190,7 @@ Content-Security-Policy: default-src 'self'; connect-src 'self'; script-src 'sel
 
 ## Supported Documents (+160 Official VIO Templates + CIN)
 
-The engine bundles the **+160 Serpro/VIO templates** (`templates.json`) plus the public keys for Brazil's **National Identity Card (CIN)**. Browse the [online searchable catalog](https://viodigital.org/documentos):
+The engine bundles the official **+160 Serpro/VIO templates** (`templates.json`) plus the public keys for Brazil's **National Identity Card (CIN)**. Browse the [online searchable catalog](https://viodigital.org/documentos):
 
 | Category | Supported Official Documents |
 | :--- | :--- |
