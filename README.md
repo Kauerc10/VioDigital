@@ -9,7 +9,7 @@
 [![Python: 3.12+](https://img.shields.io/badge/Python-3.12+-3776ab.svg)](https://www.python.org/)
 [![Release: v0.2.0](https://img.shields.io/badge/Release-v0.2.0-15803d.svg)](https://github.com/Kauerc10/VioDigital/releases)
 [![Site: viodigital.org](https://img.shields.io/badge/Site-viodigital.org-3b7a28.svg)](https://viodigital.org)
-[![Privacidade: sem upload](https://img.shields.io/badge/Privacidade-sem_upload_de_documentos-1f6feb.svg)](docs/adr/0001-offline-cryptographic-validation.md)
+[![Privacidade: 100% LGPD Offline](https://img.shields.io/badge/Privacidade-100%25_LGPD_Offline-1f6feb.svg)](docs/adr/0001-offline-cryptographic-validation.md)
 
 **Acesse gratuitamente no navegador (sem instalação):** [**https://viodigital.org**](https://viodigital.org)
 
@@ -35,7 +35,7 @@ Na rotina diária de um **cartório de notas e registros**, escreventes e atende
 Apesar de todos esses documentos possuírem o **QR Code criptográfico oficial do Serpro/VIO** ou da **ICP-Brasil/ONR**, quem trabalha no computador enfrentava sempre o mesmo atrito:
 
 1. O aplicativo oficial **Vio** existe apenas para celular, obrigando colaboradores a usarem seus próprios smartphones pessoais no balcão e digitarem manualmente no sistema notarial todos os dados lidos na telinha.
-2. Não havia uma opção **gratuita, aberta e que rodasse localmente** no computador: ferramentas que dependem de enviar o documento a um servidor expõem dados sensíveis de clientes (CPF, placa, chassi, fotografia biométrica) a terceiros.
+2. As alternativas existentes para computador ou web eram **fechadas e pagas** (cobrando mensalidades caras ou taxas por cada documento consultado), além de exigirem o envio de documentos sensíveis de clientes (CPF, placa, chassi, fotografia biométrica) para servidores de terceiros.
 
 O **VioDigital** nasceu diretamente dessa necessidade real dentro do cartório: construir uma ferramenta **rápida, limpa, profissional, 100% gratuita e de código aberto**, onde o colaborador possa simplesmente **colar um print (`Ctrl+V`)**, **arrastar um PDF recebido no WhatsApp Web** ou **apontar o documento físico para a webcam do PC** e ter todos os dados validados criptograficamente em memória local e prontos para copiar em um clique.
 
@@ -192,7 +192,7 @@ Content-Security-Policy: default-src 'self'; connect-src 'self'; script-src 'sel
 
 ## Documentos Suportados (+160 Templates Oficiais VIO + CIN)
 
-O motor embarca o catálogo de **+160 templates do Serpro/VIO** (`templates.json`) e as chaves públicas da **Carteira de Identidade Nacional (CIN)**. Consulte também o [catálogo pesquisável online](https://viodigital.org/documentos):
+O motor embarca o catálogo oficial de **+160 templates do Serpro/VIO** (`templates.json`) e as chaves públicas da **Carteira de Identidade Nacional (CIN)**. Consulte também o [catálogo pesquisável online](https://viodigital.org/documentos):
 
 | Categoria | Documentos Oficiais Suportados |
 | :--- | :--- |
