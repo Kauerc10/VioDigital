@@ -303,3 +303,20 @@ def test_test_document_instruction_matches_the_real_badge_text():
     assert badge in app_js
     assert f"<strong>{badge}</strong>" in docs
     assert "NÃO CONFERE</strong>" not in docs
+
+
+def test_api_page_only_promises_what_exists():
+    page = (WEB_DIR / "api.html").read_text(encoding="utf-8")
+    # o site público é estático: não há /api nem /docs nele
+    assert "curl -X POST https://vioweb.vercel.app/api" not in page
+    assert "curl -X POST http://127.0.0.1:8000/api/documents/verify" in page
+    assert 'href="/docs"' not in page
+    # sem chave de API nem rate-limit implementados no código
+    assert "chave de API dedicada" not in page and "rate-limit corporativo" not in page
+
+
+def test_header_badge_does_not_suggest_affiliation_with_serpro_or_senatran():
+    for page in ("index", "documentos", "apoiar", "api", "404"):
+        html_text = (WEB_DIR / f"{page}.html").read_text(encoding="utf-8")
+        assert '<span class="brand-tag">GRATUITO · MIT</span>' in html_text, page
+        assert "SERPRO / SENATRAN</span>" not in html_text, page

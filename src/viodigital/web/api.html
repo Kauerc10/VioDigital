@@ -41,7 +41,7 @@
         <div class="brand-text">
           <div class="brand-title-row">
             <div class="brand-name">VIODIGITAL</div>
-            <span class="brand-tag">SERPRO / SENATRAN</span>
+            <span class="brand-tag">GRATUITO · MIT</span>
           </div>
           <p class="subtitle">Sistema de Conferência e Validação Criptográfica de Documentos</p>
         </div>
@@ -86,14 +86,19 @@
             <h3>Modalidades de Integração</h3>
             <ul>
               <li><strong>Uso Manual Web (Balcão de Cartório):</strong> R$ 0 / sempre gratuito diretamente em <code>vioweb.vercel.app</code>.</li>
-              <li><strong>API Cloud Gerenciada (B2B):</strong> Endpoint REST de alta disponibilidade com chave de API dedicada, rate-limit corporativo e suporte técnico para integração em ERPs.</li>
-              <li><strong>Container On-Premise (Self-Hosted LGPD):</strong> Implantação isolada dentro da infraestrutura privada da sua empresa ou datacenter notarial, com zero tráfego externo.</li>
+              <li><strong>API Cloud Gerenciada (B2B):</strong> ainda não existe um serviço hospedado público. Se a sua empresa precisa de um endpoint gerenciado, abra uma solicitação no GitHub para avaliarmos a demanda.</li>
+              <li><strong>Container On-Premise (Self-Hosted LGPD):</strong> disponível hoje. Suba a API REST no Docker dentro da infraestrutura privada da sua empresa ou datacenter notarial, sem tráfego externo. O site público valida tudo no navegador e não expõe este endpoint.</li>
             </ul>
           </div>
         </div>
 
         <h3 style="margin: 1.75rem 0 0.65rem; font-size: 1rem; color: var(--text-main);">Exemplo de Requisição e Resposta JSON (<code>POST /api/documents/verify</code>)</h3>
-        <pre class="api-code-sample">curl -X POST https://vioweb.vercel.app/api/documents/verify \
+        <pre class="api-code-sample"># 1) Suba a API na sua infraestrutura (a partir do repositório)
+git clone https://github.com/Kauerc10/VioDigital.git && cd VioDigital
+docker compose up --build
+
+# 2) Envie o documento
+curl -X POST http://127.0.0.1:8000/api/documents/verify \
   -F "file=@crlv-digital.pdf"
 
 {
@@ -119,8 +124,8 @@
           <a href="https://github.com/Kauerc10/VioDigital/issues/new" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
             SOLICITAR CONTATO COMERCIAL / PARCERIA B2B
           </a>
-          <a href="/docs" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-            EXPLORAR SWAGGER / OPENAPI INTERATIVO
+          <a href="https://github.com/Kauerc10/VioDigital#readme" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            COMO SUBIR A API (README) · SWAGGER EM /docs NA SUA INSTÂNCIA
           </a>
           <a href="/" class="btn btn-ghost">
             VOLTAR AO VALIDADOR GRATUITO
